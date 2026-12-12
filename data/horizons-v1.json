@@ -1,0 +1,68 @@
+{
+  "firstJdTdb": 2441317.5,
+  "lastJdTdb": 2470172.5,
+  "bytes": 9349920,
+  "sha256": "2c090b8d2ef758d0255d4c3b5129747ae4296a385df3189004b5e08ea4239aa1",
+  "tracks": [
+    {
+      "target": "Sun (10)                        {source: DE441}",
+      "center": "Solar System Barycenter (0)     {source: DE441}",
+      "stepDays": 4,
+      "samples": 7215
+    },
+    {
+      "target": "Mercury (199)                   {source: DE441}",
+      "center": "Sun (10)                        {source: DE441}",
+      "stepDays": 1,
+      "samples": 28856
+    },
+    {
+      "target": "Venus (299)                     {source: DE441}",
+      "center": "Sun (10)                        {source: DE441}",
+      "stepDays": 2,
+      "samples": 14429
+    },
+    {
+      "target": "Earth (399)                     {source: DE441}",
+      "center": "Sun (10)                        {source: DE441}",
+      "stepDays": 1,
+      "samples": 28856
+    },
+    {
+      "target": "Moon (301)                      {source: DE441}",
+      "center": "Earth (399)                     {source: DE441}",
+      "stepDays": 0.5,
+      "samples": 57711
+    },
+    {
+      "target": "Mars (499)                      {source: mar099}",
+      "center": "Sun (10)                        {source: DE441}",
+      "stepDays": 2,
+      "samples": 14429
+    },
+    {
+      "target": "Jupiter (599)                   {source: jup365_merged}",
+      "center": "Sun (10)                        {source: jup365_merged}",
+      "stepDays": 2,
+      "samples": 14429
+    },
+    {
+      "target": "Saturn (699)                    {source: sat441l}",
+      "center": "Sun (10)                        {source: DE441}",
+      "stepDays": 2,
+      "samples": 14429
+    },
+    {
+      "target": "Uranus (799)                    {source: ura184_merged}",
+      "center": "Sun (10)                        {source: ura184_merged}",
+      "stepDays": 4,
+      "samples": 7215
+    },
+    {
+      "target": "Neptune (899)                   {source: nep098_merged}",
+      "center": "Sun (10)                        {source: nep098_merged}",
+      "stepDays": 4,
+      "samples": 7215
+    }
+  ]
+}

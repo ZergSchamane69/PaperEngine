@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "fps": 30,
+  "animation": {
+    "type": "wave"
+  },
+  "calibration": {
+    "\\\\?\\DISPLAY#IVM6637#EXAMPLE-PORTRAIT#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}": {
+      "scale": 1.3528455284552845,
+      "offsetX": 343.4698996655518,
+      "offsetY": 658.0735785953177
+    },
+    "\\\\?\\DISPLAY#GSM7707#EXAMPLE-4K#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}": {
+      "scale": 1.9933333333333334,
+      "offsetX": 64.21404682274238,
+      "offsetY": 909.8327759197324
+    }
+  }
+}

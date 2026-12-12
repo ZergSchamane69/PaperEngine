@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1,
+  "animation": { "type": "diagnostic_map" },
+  "palette": { "foreground": "#E9F4FF", "background": "#06090D" }
+}

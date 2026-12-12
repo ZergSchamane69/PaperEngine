@@ -1,0 +1,11 @@
+# IERS/Paris Observatory EOP 20 C04, ITRF2020, 0h UTC, downloaded 2026-12-02.
+# https://hpiers.obspm.fr/eoppc/eop/eopc04/eopc04.1962-now
+# Source SHA-256 c34494700db58a2f5a77f3b2e4861af8aaea4d7dec3b6f926d0ab1fe0a1a09b6
+# Columns excerpted verbatim: MJD_UTC xp_arcsec yp_arcsec UT1-UTC_s dX_arcsec dY_arcsec
+57986   0.229599    0.377258   0.3399690    0.000189    0.000229
+57987   0.230290    0.375629   0.3394794    0.000211    0.000264
+60408  -0.009076    0.356361  -0.0158648    0.000311   -0.000044
+60409  -0.009206    0.358843  -0.0167891    0.000288   -0.000018
+61264   0.222847    0.356952   0.0116186    0.000392   -0.000214
+61265   0.223033    0.356238   0.0111571    0.000387   -0.000243
+

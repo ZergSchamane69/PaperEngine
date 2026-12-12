@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "fps": 30,
+  "animation": {
+    "type": "torus",
+    "originCell": [
+      -80,
+      -25
+    ],
+    "sizeCells": [
+      160,
+      90
+    ]
+  },
+  "playback": {
+    "speedPermille": 1000,
+    "loop": true
+  },
+  "palette": {
+    "foreground": "#6CE8BD",
+    "background": "#09131B"
+  }
+}
