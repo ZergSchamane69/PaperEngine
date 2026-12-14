@@ -1,5 +1,18 @@
 # PaperEngine architecture
 
+## Source map
+
+| Directory | Where to start |
+|---|---|
+| [engine](../../src/engine) | Follow [prepare and readTile](../../src/engine/animation.cpp) from shared scene time to visible cells. Grid math, playback, clips and procedural generators live here. |
+| [runtime](../../src/runtime) | [Controller](../../src/runtime/app.cpp), Windows desktop placement, monitor discovery, input, tray, configuration and resource templates. |
+| [rendering](../../src/rendering) | [DirectWrite output](../../src/rendering/render.cpp), planetary materials, lighting and their embedded maps. |
+| [explorer](../../src/explorer) | [Scene sampling](../../src/explorer/solar_explorer.cpp), picking, time, ephemerides, satellite tracks and galactic views. |
+| [manager](../../src/manager) | [Window and controls](../../src/manager/main.cpp), previews, library, dialogs and connection worker. |
+| [control](../../src/control) | Local IPC and persisted selection shared by both processes. |
+
+See the [repository review](../audits/repository-layout.md) for the previous tree and the evidence behind the file recommendations.
+
 <a id="runtime-und-manager-ab-v030"></a>
 ## Runtime and manager
 
@@ -12,7 +25,7 @@
 
 Each frame has a little-endian 32-bit length followed by one UTF-8 JSON object up to 64 KiB. `Hello` negotiates protocol 1. `GetState` reads the instance, revisions, sequence, selection and playback. `WatchState` waits for changes. `GetTopology` pages through versioned monitor rectangles. `GetStats` reads counters. Other operations include `ReloadConfig`, `SetPaused`, `ReloadTopology`, `Shutdown` and `ResetStats`.
 
-`ApplySelection` supplies the expected instance and both revisions. `Accepted` means validation is pending. `Applied` confirms installation. Invalid input can produce `Rejected`, competing updates `Conflict` and concurrent commits `Busy`. Request IDs identify retries and `lastRequestId` records durable completion. The loader prepares CPU data in a WinRT apartment. The controller handles windows, GPU resources and playback. Review [selection loading](../../src/selection_loader.cpp) and [commit and installation](../../src/app.cpp) together.
+`ApplySelection` supplies the expected instance and both revisions. `Accepted` means validation is pending. `Applied` confirms installation. Invalid input can produce `Rejected`, competing updates `Conflict` and concurrent commits `Busy`. Request IDs identify retries and `lastRequestId` records durable completion. The loader prepares CPU data in a WinRT apartment. The controller handles windows, GPU resources and playback. Review [selection loading](../../src/runtime/selection_loader.cpp) and [commit and installation](../../src/runtime/app.cpp) together.
 
 ### Storage
 
@@ -30,9 +43,9 @@ Paths below are relative to `%LOCALAPPDATA%\PaperEngine` or `%LOCALAPPDATA%\Pape
 <a id="procedural-lab-ab-v040"></a>
 ## From scene to glyphs
 
-The [parameter catalog](../../src/parameters.cpp) feeds the parser and editor. The `generatorParameters` capability identifies extended options. See [parameter contracts](v0.4.0-parameters.md). In [animation.cpp](../../src/animation.cpp), `prepare` samples one scene at the shared media time. `readTile` lends visible cells to each output. Waves use per-view scratch storage. Clips and the torus can share rows of a finite raster. Tile storage must stay valid through drawing. Source identity and `visualId` let a valid output skip unchanged content. New targets, palettes and changed sources invalidate that state.
+The [parameter catalog](../../src/engine/parameters.cpp) feeds the parser and editor. The `generatorParameters` capability identifies extended options. See [parameter contracts](v0.4.0-parameters.md). In [animation.cpp](../../src/engine/animation.cpp), `prepare` samples one scene at the shared media time. `readTile` lends visible cells to each output. Waves use per-view scratch storage. Clips and the torus can share rows of a finite raster. Tile storage must stay valid through drawing. Source identity and `visualId` let a valid output skip unchanged content. New targets, palettes and changed sources invalidate that state.
 
-Cosmic Explorer combines the [simulation clock](../../src/astronomical_time.cpp), [ephemerides](../../src/ephemerides.cpp), camera and [scene sampling](../../src/solar_explorer.cpp). The manager formats time and horizon dimensions in [scene_readout.hpp](../../src/manager/scene_readout.hpp). Window handles stay in the manager.
+Cosmic Explorer combines the [simulation clock](../../src/explorer/astronomical_time.cpp), [ephemerides](../../src/explorer/ephemerides.cpp), camera and [scene sampling](../../src/explorer/solar_explorer.cpp). The manager formats time and horizon dimensions in [scene_readout.hpp](../../src/manager/scene_readout.hpp). Window handles stay in the manager.
 
 <a id="smooth-playback-in-v021"></a>
 ## Smooth playback
@@ -56,6 +69,6 @@ The physical map starts at the minimum unrounded world coordinates. [Diagnostic 
 
 ## Windows lifecycle
 
-The controller waits for messages and a high-resolution one-shot timer. Manual pause and lock suspend regular checks. Automatic coverage still needs periodic visibility checks. [Shell placement](../../src/desktop.cpp) validates parent, bounds and stacking order. An unavailable shell can cause a labelled preview fallback.
+The controller waits for messages and a high-resolution one-shot timer. Manual pause and lock suspend regular checks. Automatic coverage still needs periodic visibility checks. [Shell placement](../../src/runtime/desktop.cpp) validates parent, bounds and stacking order. An unavailable shell can cause a labelled preview fallback.
 
 A rebuild takes a display snapshot before reusing matching windows. Preview matching includes DPI and work area. Each viewport has a swap chain backed by a shared D3D11 device. Ordinary topology changes can retain the device and fonts. Device loss requires resource recovery. Window destruction invalidates the stored handle. Incomplete topology suspends simulation and retries with backoff. For portability boundaries see the [audit](../audits/2026-12-14-maintenance.md#platform-boundaries).

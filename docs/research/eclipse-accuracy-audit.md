@@ -41,7 +41,7 @@ Eine separate Python-Rechnung wertet den originalen JPL-DE440s-SPK direkt aus. S
 | 2024 | +0,029 s | etwa 0,01 km |
 | 2026 | +0,048 s | etwa 0,02 km |
 
-Der Vergleich DE441-Tabelle gegen direktes DE440 ergibt Zeitdifferenzen von etwa +0,049 s, +0,027 s und +0,045 s. Die kleine Differenz zwischen diesen zwei Versuchen umfasst den Modellwechsel und numerische Details der Rechnungen. Die Stichproben belegen die Größenordnung für diese Ereignisse. [Numerischer Vergleich](../benchmarks/v0.8.0/eclipse-reference.txt) · [Reproduktionsskript](../../tools/eclipse-audit-reference.py) · [NAIF SPK-Dateien](https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/)
+Der Vergleich DE441-Tabelle gegen direktes DE440 ergibt Zeitdifferenzen von etwa +0,049 s, +0,027 s und +0,045 s. Die kleine Differenz zwischen diesen zwei Versuchen umfasst den Modellwechsel und numerische Details der Rechnungen. Die Stichproben belegen die Größenordnung für diese Ereignisse. Numerischer Vergleich (`benchmarks/v0.8.0/eclipse-reference.txt`, local only) · [Reproduktionsskript](../../tools/eclipse-audit-reference.py) · [NAIF SPK-Dateien](https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/)
 
 Zur optionalen Reproduktion `tools/eclipse-audit-reference.py <de440s.bsp> <eopc04.1962-now>` im Projektordner mit Python 3.12 und `numpy`, `pyerfa 2.0.1.5`, `jplephem 2.24` und `geographiclib 2.1` ausführen. DE440s hat SHA-256 `c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2`. Der C04-Stand ist in der Fixture fixiert. Die C++-Analyse nutzt weiterhin ERFA 2.0.1 unter BSD-3-Clause. Das zusätzliche Material wird im Audit verwendet. Die wissenschaftliche Suche läuft weder während der Vorschau noch im Wallpaper-Framepfad.
 

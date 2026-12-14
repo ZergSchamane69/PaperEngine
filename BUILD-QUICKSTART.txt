@@ -1,4 +1,0 @@
-PaperEngine source checkout
-
-See BUILD-QUICKSTART.md for prerequisites, Windows and headless builds,
-testing and packaging. See README.md for launch instructions.

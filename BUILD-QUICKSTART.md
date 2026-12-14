@@ -6,7 +6,20 @@ The source checkout includes the engine, manager, test fixtures and dependency n
 
 Use Windows 11 x64, Visual Studio or Build Tools with Desktop development with C++, the Windows 11 SDK, MSVC x64 and Visual Studio's C++ CMake tools (CMake 3.24+ and Ninja). Install Python 3 on PATH. The script locates Visual Studio using `vswhere`. A machine running the regular binaries needs the matching x64 Visual C++ runtime.
 
-Follow the [Release build and launch](README.md#run-it-from-source) from the repository root. The script configures Ninja, builds five jobs at a time and runs CTest with failure output. Expect short-lived desktop and preview windows. Use a local unlocked Explorer session and quit existing PaperEngine processes via the app first. Closing just the manager leaves the runtime active.
+Use a local unlocked Explorer session. Quit any running copy via the PaperEngine tray menu first. The build script configures Ninja, builds Release and runs CTest. Some tests briefly open desktop and preview windows. From PowerShell in the repository root, run
+
+```powershell
+.\tools\build.cmd
+if ($LASTEXITCODE -eq 0) { .\build\windows-release\PaperEngine.Manager.exe }
+```
+
+Open **Explorer** to try Cosmic Explorer or **Bibliothek** to pick another scene. **Aktivieren** starts the wallpaper and **Übernehmen** applies edits. Closing the manager leaves the runtime active. Choose **PaperEngine beenden** in the tray to quit. See the [controls guide](docs/usage.md).
+
+For a five-second standalone preview, close PaperEngine and run
+
+```powershell
+.\build\windows-release\PaperEngine.exe --preview --seconds 5 --config .\examples\torus.json
+```
 
 After configuration, use an x64 Developer PowerShell with CMake and Ninja on PATH for incremental work.
 
@@ -37,7 +50,7 @@ The test covers civil time, leap seconds, pause, reversal and clock limits witho
 .\tools\package-portable.ps1 -OutputDirectory .\build\package-check
 ```
 
-The script runs the portable build itself, verifies both executables and writes `PaperEngine-v<version>-Portable-Windows-x64-Unsigned.zip` and a SHA-256 sidecar. Omitting the directory selects `dist`. Use an empty directory to preserve previous unsigned builds. A signed package omits `-Unsigned`. See the [portable instructions](docs/distribution/README.Portable.txt) and [historical Windows signing notes](docs/distribution/windows-trust.md). The optional `.\tools\build.cmd compare` uses `build\windows-compare` and the [DirectXTK comparison setup](cmake/DirectXTK.cmake).
+The script runs the portable build itself, verifies both executables and writes `PaperEngine-v<version>-Portable-Windows-x64-Unsigned.zip` and a SHA-256 sidecar. Omitting the directory selects `dist`. Use an empty directory to preserve previous unsigned builds. A signed package omits `-Unsigned`. See the [portable instructions](docs/distribution/portable.md) and [historical Windows signing notes](docs/distribution/windows-trust.md). The optional `.\tools\build.cmd compare` uses `build\windows-compare` and the [DirectXTK comparison setup](cmake/DirectXTK.cmake).
 
 ## Release numbering
 

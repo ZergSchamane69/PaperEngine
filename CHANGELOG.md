@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Organize source files by responsibility, consolidate the Markdown quickstart and add a gallery of real wallpaper and preview captures.
 - Keep the library available when the favorites field has the wrong type. Preserve unrelated settings when saving a favorite.
 - Separate clock and horizon text from Win32 controls. Build and test the existing astronomical clock on its own.
 - Use stable Windows build directories, verify both executable versions before packaging and include Gaia credits. Remove stale version identifiers from download requests.
@@ -46,7 +47,7 @@ Milchstraße und Andromeda erhalten unterschiedliche Arm-, Staub- und Helligkeit
 
 ## 0.9.1 · Galactic Explorer
 
-Der Cosmic Explorer verbindet die Planetenansicht über denselben logarithmischen Zoom mit vier nahen Sternzielen, der Milchstraße, M31 und M33. Fünf Bibliotheksansichten, Zielauswahl, Kameraübergänge und Desktop-Picking erschließen die neuen Maßstäbe. Die Galaxien werden als orientierte räumliche Dichtefelder im gemeinsamen ASCII-Raster dargestellt. [Architektur](docs/architecture/v0.9.1-galactic-explorer.md) · [Abnahme](docs/benchmarks/v0.9.1.md)
+Der Cosmic Explorer verbindet die Planetenansicht über denselben logarithmischen Zoom mit vier nahen Sternzielen, der Milchstraße, M31 und M33. Fünf Bibliotheksansichten, Zielauswahl, Kameraübergänge und Desktop-Picking erschließen die neuen Maßstäbe. Die Galaxien werden als orientierte räumliche Dichtefelder im gemeinsamen ASCII-Raster dargestellt. [Architektur](docs/architecture/v0.9.1-galactic-explorer.md) · Abnahme (`docs/benchmarks/v0.9.1.md`, local only)
 
 ## 0.9.0 · Real Satellite Tracking
 
@@ -62,14 +63,14 @@ Der Cosmic Explorer verbindet die Planetenansicht über denselben logarithmische
 - Cosmic Explorer direkt auf dem Desktop bedienen. Strg+Alt+Leertaste oder Tray aktiviert den Modus. Esc oder Fokuswechsel gibt den Desktop frei.
 - Gemeinsame Objektauswahl für Manager und Desktop mit Treffertiefe, kleinen sichtbaren Markern und Saturnringen. Einfachklick wählt, Doppelklick startet die Fokusfahrt.
 - Live-Kameraänderungen der Runtime werden über die bestehenden Revisionen veröffentlicht und bleiben bis zum ausdrücklichen Speichern sitzungsbezogen.
-- [Bedienung und Architektur](docs/architecture/v0.8.1-interaction.md) · [Abnahme](docs/benchmarks/v0.8.1.md)
+- [Bedienung und Architektur](docs/architecture/v0.8.1-interaction.md) · Abnahme (`docs/benchmarks/v0.8.1.md`, local only)
 
 ## 0.8.0 · Astronomical Time & Real Ephemerides
 
 - Offline-Positionen und Geschwindigkeiten aus NASA/JPL Horizons für Sonne, acht Planetenzentren und Mond. Der Manager zeigt Gültigkeitsbereich und Fallback an.
 - Astronomische Uhr mit UTC-Datumsauswahl, Schaltsekunden, Echtzeit, Pause und vorwärts oder rückwärts laufendem Zeitraffer. Kamerapresets können den Zeitpunkt speichern.
 - Historische Ansicht der Sonnenfinsternis vom 8. April 2024 mit gemeinsamer Beleuchtung und körperzentrierten Bahnhilfslinien.
-- [Zeitsteuerung](docs/architecture/v0.8.0-astronomical-time.md) · [Daten](docs/research/v0.8.0-jpl-data.md) · [Abnahme](docs/benchmarks/v0.8.0.md)
+- [Zeitsteuerung](docs/architecture/v0.8.0-astronomical-time.md) · [Daten](docs/research/v0.8.0-jpl-data.md) · Abnahme (`docs/benchmarks/v0.8.0.md`, local only)
 
 ## 0.7.0 · Planetary Visuals
 
@@ -78,12 +79,12 @@ Der Cosmic Explorer verbindet die Planetenansicht über denselben logarithmische
 - Merkur-, Mars- und Mondkarten aus MESSENGER-, Viking- und LRO-Daten. Eigenständige Wolkenmaterialien für Venus und die Gas- und Eisriesen.
 - Jupiter mit Großem Rotem Fleck. Saturn mit Cassini-Teilung, Vorder- und Hinterkante sowie gegenseitiger Abschattung von Planet und Ringen.
 - Bestehende Erdansichten, Natural Earth und Black Marble werden für die neuen astronomischen Ansichten weiterverwendet. Neue Presets geben Kamera und Simulationszeit vor.
-- [Architektur](docs/architecture/v0.7.0-planetary-rendering.md) · [Quellen](docs/research/v0.7.0-planetary-data.md) · [Tests und Messungen](docs/benchmarks/v0.7.0.md)
+- [Architektur](docs/architecture/v0.7.0-planetary-rendering.md) · [Quellen](docs/research/v0.7.0-planetary-data.md) · Tests und Messungen (`docs/benchmarks/v0.7.0.md`, local only)
 
 ## 0.6.1 · Performance Refinement
 
-- Reduzierte Tile- und DirectWrite-Kosten für die Erdnahansicht. Bei ruhender Kamera und eingefrorener Zeit schläft der Framepfad nach dem letzten Bild. [Abnahme](docs/benchmarks/v0.6.1.md)
+- Reduzierte Tile- und DirectWrite-Kosten für die Erdnahansicht. Bei ruhender Kamera und eingefrorener Zeit schläft der Framepfad nach dem letzten Bild. Abnahme (`docs/benchmarks/v0.6.1.md`, local only)
 
 ## 0.6.0 · Earth Night Lights
 
-- NASA Black Marble 2016 mit zeitabhängigen Stadtlichtern und Wolkenabschattung im Cosmic Explorer. [Abnahme](docs/benchmarks/v0.6.0.md)
+- NASA Black Marble 2016 mit zeitabhängigen Stadtlichtern und Wolkenabschattung im Cosmic Explorer. Abnahme (`docs/benchmarks/v0.6.0.md`, local only)
