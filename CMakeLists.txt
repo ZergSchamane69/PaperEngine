@@ -71,6 +71,7 @@ add_library(paper_windows INTERFACE)
 target_compile_definitions(paper_windows INTERFACE NOMINMAX UNICODE _UNICODE WIN32_LEAN_AND_MEAN
   PAPER_VERSION="${PROJECT_VERSION}" PAPER_VERSION_W=L"${PROJECT_VERSION}")
 if(PAPER_PORTABLE)
+  file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/paper-version.txt" "${PROJECT_VERSION}\n")
   target_compile_definitions(paper_core PRIVATE PAPER_PORTABLE)
   target_compile_definitions(paper_windows INTERFACE PAPER_PORTABLE)
 endif()

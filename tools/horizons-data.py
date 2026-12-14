@@ -33,7 +33,7 @@ def query(target, origin, when, contact):
     if not path.exists():
         for attempt in range(4):
             try:
-                req = request.Request(url, headers={"User-Agent": f"PaperEngine/0.8.0 ({contact})"})
+                req = request.Request(url, headers={"User-Agent": f"PaperEngine Horizons data builder ({contact})"})
                 with request.urlopen(req, timeout=150) as response:
                     payload = response.read()
                 result = json.loads(payload)

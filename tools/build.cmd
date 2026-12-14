@@ -1,17 +1,17 @@
 @echo off
 setlocal
 cd /d "%~dp0.."
-set "tree=build\release-091"
+set "tree=build\windows-release"
 set "compare=OFF"
 set "portable=OFF"
 set "tests=ON"
 if /i "%~1"=="portable" (
-  set "tree=build\portable-091"
+  set "tree=build\windows-portable"
   set "portable=ON"
   set "tests=OFF"
 )
 if /i "%~1"=="compare" (
-  set "tree=build\compare-091"
+  set "tree=build\windows-compare"
   set "compare=ON"
 )
 set "paperVS="

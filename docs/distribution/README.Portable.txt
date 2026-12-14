@@ -1,95 +1,57 @@
-PaperEngine v0.9.1 · Portable für Windows x64
+PaperEngine | Portable for Windows x64
 
-Galactic Explorer: Im Explorer herauszoomen oder in der Zielliste Milchstraße (Milky Way), Andromeda oder Triangulum wählen und fokussieren. „Zur Erde“ kehrt zur Erdansicht zurück. Die galaktischen Daten sind eingebaut und offline nutzbar.
+Extract the entire archive and keep both executables and data files together.
+Quit any other PaperEngine instance first. Open PaperEngine.Manager.exe,
+choose a wallpaper under “Bibliothek” and preview it. “Aktivieren” starts
+the desktop wallpaper. Use “Übernehmen” to apply edits and “Preset speichern”
+to save a preset. Closing the manager leaves the wallpaper running. Choose
+“PaperEngine beenden” from the tray or under “Allgemein” to quit.
 
-Starten
+Requirements and storage
 
-1. Das ZIP vollständig in einen Ordner entpacken. Die Dateien zusammenlassen.
-2. PaperEngine.Manager.exe öffnen. In der Bibliothek einen Hintergrund
-   auswählen und in der Vorschau ausprobieren.
-3. Erst „Aktivieren“ startet das animierte Wallpaper auf dem Desktop.
-   „Übernehmen“ sendet weitere Änderungen. „Preset speichern“ legt eine
-   eigene Vorlage in der Bibliothek an.
+Use an interactive Windows 11 x64 Explorer session with at least one display
+and a Direct3D 11 driver with BGRA support. The build uses SSE2, DXGI,
+Direct2D and DirectWrite. The Visual C++ runtime is linked statically.
+No installer or startup entry is needed. Temporary windows behind the icons
+leave your Windows wallpaper setting intact. The default uses Windows display
+coordinates and 30 FPS. Physical character sizes can vary with display density.
 
-Mitgeliefert sind Welle, Torus, Starfield, Particle Flow, Vortex und der
-ASCII-Planet sowie der navigierbare Cosmic Explorer. Dazu kommen die eingebauten Presets einschließlich
-„Blaue Stunde“, „Nachtpassage“ und „Earth – City Lights“ sowie der Beispielclip „Segel“.
+Presets, confirmed selection and thumbnails stay on this PC under
+%LOCALAPPDATA%\PaperEngine.Portable, separate from the regular profile.
+Logs go next to the executable or in the profile if the folder is read-only.
+PaperEngine.exe opens the manager by default. Use --preview for a separate
+preview, --desktop for a direct start and --stop to stop the runtime.
 
-Stadtlichter der Erde: NASA Earth Observatory / Joshua Stevens, mit Suomi-NPP-
-VIIRS-Daten von Miguel Román, NASA GSFC (Black Marble 2016). Offline eingebettet.
+Cosmic Explorer
+
+Zoom out or focus a galaxy in the destination list. “Zur Erde” returns to
+Earth. Under “Zeit …”, use “Zeit setzen” for a paused date, “Jetzt” for UTC,
+or choose a speed and “Vorwärts” or “Rückwärts”. Under “Satelliten …”, choose
+a group and press “Bahndaten aktualisieren”. Try “Nur ISS”, “Echtzeit” and
+“Verfolgen”. Downloads are cached under Cache\satellites in the profile.
+
+Data credits
+
+Keep horizons-v1.bin beside both executables. PaperEngine samples and
+interpolates geometric body centres from NASA/JPL Solar System Dynamics,
+Horizons (2026-12-02), for 1972 through 2050. Missing, invalid or out-of-range
+data use the Kepler approximation. Calendar conversions use ERFA 2.0.1.
+https://ssd.jpl.nasa.gov/horizons/
+See ERFA-LICENSE.txt, DirectXMath-LICENSE.txt and SGP4-NOTICE.txt.
+
+Earth city lights from NASA Earth Observatory / Joshua Stevens, using
+Suomi NPP VIIRS data from Miguel Román, NASA GSFC (Black Marble 2016).
 https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/
-
-Planetenkarten: MESSENGER MDIS LOI (Applied Coherent Technology Corporation,
+Maps from MESSENGER MDIS LOI (Applied Coherent Technology Corporation,
 NASA, Johns Hopkins APL, Arizona State University, Carnegie Science,
-USGS Astrogeology), NASA Ames Viking / USGS MDIM 2.1 (Mars) und NASA SVS /
-Ernie Wright / Lunar Reconnaissance Orbiter (Mond). Orientierung: NASA JPL /
-NAIF, pck00011. Die Karten sind eingebettet.
+USGS Astrogeology), NASA Ames Viking / USGS MDIM 2.1 (Mars) and NASA SVS /
+Ernie Wright / Lunar Reconnaissance Orbiter (Moon). Orientation from
+NASA JPL / NAIF pck00011.
 
-Astronomische Zeit
-
-Im Cosmic Explorer unter „Zeit …“ Datum und Uhrzeit eingeben und „Zeit setzen“
-wählen. „Jetzt“ folgt der aktuellen UTC-Systemzeit. Ein Zeitfaktor mit
-„Vorwärts“ oder „Rückwärts“ startet den Zeitraffer. „Pause“ hält die Körper an.
-Das Finsternispreset zeigt die globale Geometrie vom 8. April 2024.
-
-horizons-v1.bin neben beiden EXE-Dateien belassen. Die Offline-Tabelle
-enthält geometrische Körperzentren von 1972 bis Ende 2050, aus numerischen
-Zustandsvektoren der NASA/JPL Solar System Dynamics (Horizons, 2.12.2026)
-für PaperEngine abgetastet und interpoliert. Quelle: https://ssd.jpl.nasa.gov/horizons/
-Bei fehlenden oder beschädigten Daten und außerhalb des Intervalls zeigt der
-Zeitdialog die Kepler-Näherung an. Kalenderumrechnung: ERFA 2.0.1, siehe
-ERFA-LICENSE.txt. Die Anwendungen benötigen dafür keinen Internetzugriff.
-
-Beenden
-
-Das X schließt nur den Manager. Zum vollständigen Beenden im Infobereich
-der Taskleiste das PaperEngine-Symbol öffnen und „PaperEngine beenden“
-wählen. Im Manager gibt es denselben Befehl unter „Allgemein“.
-
-Voraussetzungen
-
-- Windows 11 x64 in einer lokalen, interaktiven Explorer-Desktopsitzung.
-- x64-CPU. Der Produktionsbuild verwendet die x64-Basis einschließlich
-  SSE2. Eine AVX-fähige CPU ist keine Voraussetzung.
-- Funktionierender Direct3D-11-Grafiktreiber mit BGRA-Unterstützung sowie
-  DXGI, Direct2D und DirectWrite. Das sind Windows-Komponenten. Bei einem
-  Grafikfehler den Treiber des Geräteherstellers prüfen.
-- Ein Bildschirm genügt. Auflösung, Anordnung und DPI kommen aus Windows.
-
-Die Visual-C++-Laufzeit ist statisch eingebunden. Zum Start sind weder
-Visual Studio noch ein separater Redistributable-Installer erforderlich.
-
-Dateien und Einstellungen
-
-PaperEngine läuft ohne Installation oder Autostart-Eintrag. Es nutzt
-ein temporäres Wallpaper-Fenster hinter den Desktop-Symbolen. Die Windows-
-Wallpaper-Einstellung des Benutzers bleibt erhalten.
-
-Der erste Start nutzt den Windows-Standard mit 30 FPS und ohne physische
-Korrekturen. Weitere Monitore folgen der von Windows gemeldeten Anordnung.
-Bei unterschiedlichen Pixeldichten kann die physische Größe der Zeichen
-zwischen Bildschirmen variieren.
-
-Eigene Presets, bestätigte Auswahl und Vorschau-Cache liegen unter
-%LOCALAPPDATA%\PaperEngine.Portable. Der Ordner ist vom regulären PaperEngine-
-Profil getrennt und bleibt bei Verschieben der entpackten Programme auf
-demselben PC verfügbar. Bei einem Kopieren auf einen anderen PC startet
-die Bibliothek dort mit den mitgelieferten Einträgen. Das Laufzeitlog liegt
-im entpackten Ordner oder bei fehlenden Schreibrechten im Benutzerdatenordner.
-
-Wenn bereits eine andere PaperEngine-Version läuft, diese vollständig
-beenden, bevor du „Aktivieren“ anklickst.
-
-Für die Kommandozeile
-
-PaperEngine.exe ohne Parameter öffnet ebenfalls den Manager. Mit
-„--preview“ öffnet die EXE eine eigenständige Vorschau. Ein direkter
-Desktopstart erfordert „--desktop“. „--stop“ beendet die passende laufende
-Runtime. Den Manager und die Runtime im selben Ordner lassen.
-
-Echte Satelliten im Explorer
-
-Unter „Satelliten …“ zuerst die Gruppe wählen und „Bahndaten aktualisieren“ drücken.
-„Nur ISS“ → „Echtzeit“ → „Verfolgen“ öffnet die laufende Bahn der Raumstation.
-„Übernehmen“ aktiviert das Wallpaper. Nach dem ersten Abruf sind die Bahnelemente
-offline unter %LOCALAPPDATA%\PaperEngine.Portable\Cache\satellites verfügbar.
+This work has made use of data from the European Space Agency (ESA) mission Gaia, processed by the Gaia Data Processing and Analysis Consortium (DPAC). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement.
+PaperEngine derives directions and distances for Proxima Centauri and
+Barnard's Star from two Gaia DR4 Nearest Stars Dynamics records (linear fit).
+CC BY-NC 3.0 IGO. https://doi.org/10.17876/gaia/dr.4/133
+https://gaia.aip.de/metadata/gaiadr4/nearest_stars_dynamics/
+https://www.cosmos.esa.int/gaia
+https://www.cosmos.esa.int/web/gaia/dpac/consortium
