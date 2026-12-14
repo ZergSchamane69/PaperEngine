@@ -45,7 +45,9 @@ Paths below are relative to `%LOCALAPPDATA%\PaperEngine` or `%LOCALAPPDATA%\Pape
 
 The [parameter catalog](../../src/engine/parameters.cpp) feeds the parser and editor. The `generatorParameters` capability identifies extended options. See [parameter contracts](v0.4.0-parameters.md). In [animation.cpp](../../src/engine/animation.cpp), `prepare` samples one scene at the shared media time. `readTile` lends visible cells to each output. Waves use per-view scratch storage. Clips and the torus can share rows of a finite raster. Tile storage must stay valid through drawing. Source identity and `visualId` let a valid output skip unchanged content. New targets, palettes and changed sources invalidate that state.
 
-Cosmic Explorer combines the [simulation clock](../../src/explorer/astronomical_time.cpp), [ephemerides](../../src/explorer/ephemerides.cpp), camera and [scene sampling](../../src/explorer/solar_explorer.cpp). The manager formats time and horizon dimensions in [scene_readout.hpp](../../src/manager/scene_readout.hpp). Window handles stay in the manager.
+Cosmic Explorer combines the [simulation clock](../../src/explorer/astronomical_time.cpp), [ephemerides](../../src/explorer/ephemerides.cpp), camera and [scene sampling](../../src/explorer/solar_explorer.cpp). The manager prepares time, horizon dimensions and galactic object details in [scene_readout.hpp](../../src/manager/scene_readout.hpp).
+
+To trace a change to the object panel, start with `galacticReadout`. It selects the catalog entry, labels and units and returns four label/value pairs plus the object description and source. [Readout tests](../../tests/unit/scene_readout_tests.cpp) cover formatting without opening a window. In [main.cpp](../../src/manager/main.cpp), `updateSceneReadout` passes the result to `showGalactic`, which assigns the Win32 controls.
 
 <a id="smooth-playback-in-v021"></a>
 ## Smooth playback

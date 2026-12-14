@@ -28,7 +28,7 @@ cmake --build build/windows-release --target scene_readout_tests manager_store_t
 ctest --test-dir build/windows-release -R '^(scene_readout|manager_store)$' --output-on-failure
 ```
 
-Run `ctest --test-dir build/windows-release --output-on-failure` for the entire configured suite. `manager_integration` checks preview pixels, IPC, loss of a runtime and reconnection. `calibrated_hotplug` uses fixture displays. It cannot certify physical reconnection. For visible output checks see the [desktop procedure](docs/usage.md#check-the-desktop).
+Run `ctest --test-dir build/windows-release --output-on-failure` for the entire configured suite. The [test index](tests/README.md) separates logic tests, desktop checks and manual probes. `manager_integration` checks preview pixels, IPC, loss of a runtime and reconnection. `calibrated_hotplug` uses fixture displays. It cannot certify physical reconnection. For visible output checks see the [desktop procedure](docs/usage.md#check-the-desktop).
 
 ## Headless time library
 
