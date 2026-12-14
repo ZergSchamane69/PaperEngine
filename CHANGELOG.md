@@ -1,4 +1,11 @@
-# Änderungen
+# Changelog
+
+## Unreleased
+
+- Keep the library available when the favorites field has the wrong type. Preserve unrelated settings when saving a favorite.
+- Separate clock and horizon text from Win32 controls. Build and test the existing astronomical clock on its own.
+- Use stable Windows build directories, verify both executable versions before packaging and include Gaia credits. Remove stale version identifiers from download requests.
+- Publish English build, usage and architecture guides. Existing user profiles, scene settings and historical releases are unchanged.
 
 ## 0.9.2.3 · Mein Standort und Himmel von hier
 
