@@ -1,9 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
 project(PaperEngine VERSION 0.9.2.3 LANGUAGES C CXX)
-if(NOT WIN32)
-  message(FATAL_ERROR "PaperEngine requires the Windows 11 SDK and a Windows desktop.")
-endif()
-enable_language(RC)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -20,14 +16,26 @@ if(MSVC)
   add_compile_options($<$<COMPILE_LANGUAGE:CXX>:/guard:cf>)
   add_link_options(/GUARD:CF)
 endif()
-add_library(paper_core src/core.cpp src/animation.cpp src/geometry.cpp src/clip.cpp src/torus.cpp
-  src/parameters.cpp src/procedural.cpp src/vortex.cpp src/universe.cpp src/planet.cpp src/earth_material.cpp src/earth_night.cpp src/solar_system.cpp src/planetary_lighting.cpp src/planetary_material.cpp src/solar_explorer.cpp src/galactic.cpp src/stellar_scene.cpp src/galaxy_field.cpp)
-add_library(paper_sgp4 STATIC third_party/sgp4/SGP4.cpp)
-target_include_directories(paper_sgp4 PUBLIC third_party/sgp4)
 add_library(paper_erfa STATIC third_party/erfa/cal2jd.c third_party/erfa/jd2cal.c third_party/erfa/dat.c
   third_party/erfa/erfadatextra.c third_party/erfa/dtf2d.c third_party/erfa/d2dtf.c third_party/erfa/d2tf.c
   third_party/erfa/utctai.c third_party/erfa/taiutc.c)
 target_include_directories(paper_erfa PUBLIC third_party/erfa)
+add_library(paper_time STATIC src/astronomical_time.cpp)
+target_include_directories(paper_time PUBLIC src)
+target_link_libraries(paper_time PRIVATE paper_erfa)
+
+include(CTest)
+if(BUILD_TESTING)
+  add_executable(astronomical_time_tests tests/astronomical_time_tests.cpp)
+  target_link_libraries(astronomical_time_tests PRIVATE paper_time)
+  add_test(NAME astronomical_time COMMAND astronomical_time_tests)
+endif()
+
+if(NOT WIN32)
+  message(STATUS "Building astronomical time only. The desktop application requires Windows.")
+  return()
+endif()
+enable_language(RC)
 target_sources(paper_erfa PRIVATE
   third_party/erfa/ab.c third_party/erfa/anp.c third_party/erfa/bpn2xy.c
   third_party/erfa/c2ixys.c third_party/erfa/c2tcio.c third_party/erfa/cp.c third_party/erfa/cr.c
@@ -39,10 +47,15 @@ target_sources(paper_erfa PRIVATE
   third_party/erfa/obl06.c third_party/erfa/pdp.c third_party/erfa/pfw06.c third_party/erfa/pnm06a.c
   third_party/erfa/pom00.c third_party/erfa/rx.c third_party/erfa/rxr.c third_party/erfa/ry.c
   third_party/erfa/rz.c third_party/erfa/s06.c third_party/erfa/sp00.c third_party/erfa/xys06a.c)
+
+add_library(paper_core src/core.cpp src/animation.cpp src/geometry.cpp src/clip.cpp src/torus.cpp
+  src/parameters.cpp src/procedural.cpp src/vortex.cpp src/universe.cpp src/planet.cpp src/earth_material.cpp src/earth_night.cpp src/solar_system.cpp src/planetary_lighting.cpp src/planetary_material.cpp src/solar_explorer.cpp src/galactic.cpp src/stellar_scene.cpp src/galaxy_field.cpp)
+add_library(paper_sgp4 STATIC third_party/sgp4/SGP4.cpp)
+target_include_directories(paper_sgp4 PUBLIC third_party/sgp4)
 target_sources(paper_core PRIVATE src/earth_orientation.cpp src/eclipse_science.cpp src/astronomical_events.cpp src/local_sky.cpp
-  src/satellites.cpp src/satellite_scene.cpp src/satellite_catalog.cpp src/user_paths.cpp src/astronomical_time.cpp
+  src/satellites.cpp src/satellite_scene.cpp src/satellite_catalog.cpp src/user_paths.cpp
   src/ephemerides.cpp src/solar_interaction.cpp)
-target_link_libraries(paper_core PRIVATE paper_erfa paper_sgp4 bcrypt shell32 ole32)
+target_link_libraries(paper_core PUBLIC paper_time PRIVATE paper_erfa paper_sgp4 bcrypt shell32 ole32)
 target_include_directories(paper_core PUBLIC src)
 configure_file(data/horizons-v1.bin horizons-v1.bin COPYONLY)
 configure_file(third_party/sgp4/NOTICE SGP4-NOTICE.txt COPYONLY)
@@ -106,6 +119,7 @@ if(MSVC)
   target_link_options(paper_runtime INTERFACE "/MANIFEST:EMBED" "/MANIFESTINPUT:${CMAKE_CURRENT_SOURCE_DIR}/src/windows.manifest")
   target_link_options(PaperEngineManager PRIVATE "/MANIFEST:EMBED" "/MANIFESTINPUT:${CMAKE_CURRENT_SOURCE_DIR}/src/manager/manager.manifest")
   target_compile_options(paper_windows INTERFACE /W4 /permissive- /EHsc)
+  target_compile_options(paper_time PRIVATE /W4 /permissive-)
   target_compile_options(paper_core PRIVATE /W4 /permissive-)
 endif()
 configure_file(paperengine.json paperengine.json COPYONLY)
@@ -129,7 +143,6 @@ endif()
 if(PAPER_COMPARE_TK)
   include(cmake/DirectXTK.cmake)
 endif()
-include(CTest)
 if(BUILD_TESTING)
   add_executable(core_tests tests/core_tests.cpp)
   target_link_libraries(core_tests PRIVATE paper_core)
