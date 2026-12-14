@@ -1,4 +1,5 @@
 #include "preview.hpp"
+#include "scene_readout.hpp"
 #include "satellite_dialog.hpp"
 #include <format>
 #include "time_controls.h"
@@ -1400,6 +1401,28 @@ private:
         return CDRF_SKIPDEFAULT;
     }
     bool isExplorer() const { return showsPreview() && editor_ && editor_->type==SourceType::solarExplorer; }
+    void showHorizon(const SolarExplorer& scene, const GeneratorParams& params, double day) {
+        const auto id = params.focusBody;
+        const bool center = params.galacticTarget == galactic::galacticCenter;
+        const auto direction = center ? scene.galacticCenterHorizontal() : (*scene.horizon())[id];
+        const auto source = center ? L"Galaktische Referenzrichtung" :
+            astro::localSkyUsesJpl(day) ? L"JPL · ohne Refraktion" : L"Kepler · ohne Refraktion";
+        const auto text = horizonReadout(direction, !center && id == solar::earth);
+
+        caption(objectName_, center ? L"Galaktisches Zentrum" : winrt::to_hstring(solar::body(id).label).c_str());
+        caption(objectType_, L"Himmel von hier");
+        caption(objectLabels_[0], L"Höhe");
+        caption(objectValues_[0], text.altitude);
+        caption(objectLabels_[1], L"Richtung");
+        caption(objectValues_[1], text.azimuth);
+        for (size_t i = 2; i < objectLabels_.size(); ++i) {
+            caption(objectLabels_[i], L"");
+            caption(objectValues_[i], L"");
+        }
+        caption(objectPosition_, text.position);
+        caption(objectSource_, source);
+    }
+
     void updateSceneReadout() {
         const auto now=Clock::now();
         if (now<nextReadout_) return;
@@ -1425,11 +1448,7 @@ private:
                     return std::abs(day-s.elements.epoch)>14.;})) summary+=L" · Satelliten außerhalb der Prognose";
             }
             if (page_==Page::explorer && preview_->visible()) {
-                const auto c=astro::civilAt(day);
-                wchar_t stamp[48]{};
-                swprintf_s(stamp,L"%04d-%02d-%02d  %02d:%02d:%02d  %s",c.year,c.month,c.day,
-                           c.hour,c.minute,int(c.second),c.year<1960 ? L"TT" : L"UTC");
-                caption(inlineInstant_,stamp);
+                caption(inlineInstant_,sceneTimestamp(astro::civilAt(day)));
                 const bool paused=!p.realTime && p.daysPerSecond==0.;
                 caption(at(inlinePauseId),paused ? L"Wiedergabe" : L"Pause");
                 if (!paused) {
@@ -1444,26 +1463,7 @@ private:
                 if (!paused) mode+=L"  ·  "+timeFactor(p)+L"×";
                 caption(inlineMode_,mode);
                 if (scene->horizon() && !IsRectEmpty(&infoArea_)) {
-                    const auto id=p.focusBody;
-                    const bool center=p.galacticTarget==galactic::galacticCenter;
-                    const bool earth=id==solar::earth && !center;
-                    caption(objectName_,center ? L"Galaktisches Zentrum" : winrt::to_hstring(solar::body(id).label).c_str());
-                    caption(objectType_,L"Himmel von hier");
-                    const auto value=center ? scene->galacticCenterHorizontal() : (*scene->horizon())[id];
-                    constexpr double degrees=180./std::numbers::pi;
-                    caption(objectLabels_[0],L"Höhe");
-                    caption(objectValues_[0],earth ? L"—" : std::format(L"{:+.3f}°",value.altitude*degrees));
-                    caption(objectLabels_[1],L"Richtung");
-                    caption(objectValues_[1],earth ? L"—" : std::format(L"{:.3f}°",value.azimuth*degrees));
-                    caption(objectLabels_[2],L"");
-                    caption(objectValues_[2],L"");
-                    caption(objectLabels_[3],L"");
-                    caption(objectValues_[3],L"");
-                    caption(objectPosition_,(earth ? std::wstring(L"Beobachter auf der Erde") :
-                        value.altitude<0. ? L"Unter dem Horizont" : L"Über dem Horizont")+
-                        L"\r\nGeometrischer Horizont\r\n0° Nord · 90° Ost");
-                    caption(objectSource_,center ? L"Galaktische Referenzrichtung" :
-                        astro::localSkyUsesJpl(day) ? L"JPL · ohne Refraktion" : L"Kepler · ohne Refraktion");
+                    showHorizon(*scene,p,day);
                 } else if(p.galacticTarget && !IsRectEmpty(&infoArea_)) {
                     const auto id=p.galacticTarget;
                     const auto& obj=galactic::object(id);
