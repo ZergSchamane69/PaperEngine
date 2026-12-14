@@ -1423,6 +1423,17 @@ private:
         caption(objectSource_, source);
     }
 
+    void showGalactic(const GalacticReadout& info) {
+        caption(objectName_, winrt::to_hstring(info.name));
+        caption(objectType_, winrt::to_hstring(info.kind));
+        for (size_t i = 0; i < info.metrics.size(); ++i) {
+            caption(objectLabels_[i], info.metrics[i].label);
+            caption(objectValues_[i], info.metrics[i].value);
+        }
+        caption(objectPosition_, info.position);
+        caption(objectSource_, info.source);
+    }
+
     void updateSceneReadout() {
         const auto now=Clock::now();
         if (now<nextReadout_) return;
@@ -1465,37 +1476,7 @@ private:
                 if (scene->horizon() && !IsRectEmpty(&infoArea_)) {
                     showHorizon(*scene,p,day);
                 } else if(p.galacticTarget && !IsRectEmpty(&infoArea_)) {
-                    const auto id=p.galacticTarget;
-                    const auto& obj=galactic::object(id);
-                    if(id==galactic::neighborhood) caption(objectName_,L"Sternumgebung");
-                    else caption(objectName_,winrt::to_hstring(obj.name));
-                    caption(objectType_,winrt::to_hstring(obj.kind));
-                    caption(objectLabels_[0],L"Abstand zur Sonne");
-                    const auto pc=obj.centerPc.length();
-                    caption(objectValues_[0],pc>=1000 ? std::format(L"≈ {:.1f} kpc",pc/1000.) :
-                        id==galactic::orion ? L"≈ 414 pc" : std::format(L"{:.2f} pc",pc));
-                    const bool model=galactic::modelTarget(id);
-                    caption(objectLabels_[1],model || galactic::regionTarget(id) ? L"Darstellung" : obj.radiusPc ? L"Durchmesser" : L"Spektralklasse");
-                    caption(objectValues_[1],model || galactic::regionTarget(id) ? L"Prozedural" :
-                        obj.radiusPc>1000 ? std::format(L"≈ {:.0f} kpc",2*obj.radiusPc/1000.) :
-                        obj.radiusPc ? std::format(L"≈ {:.0f} pc",2*obj.radiusPc) : std::wstring(obj.spectrum));
-                    caption(objectLabels_[2],obj.referenceEpoch ? L"Referenzepoche" : L"Region");
-                    caption(objectValues_[2],obj.referenceEpoch ? std::format(L"J{:g}",obj.referenceEpoch) :
-                        id==galactic::m31System || id==galactic::giant ? L"Andromeda" :
-                        id>=galactic::proxima || id<=galactic::inside ? L"Milchstraße" : L"Lokale Gruppe");
-                    caption(objectLabels_[3],L"Kameraabstand");
-                    const auto cameraKm=std::pow(10.,p.logDistance);
-                    const auto cameraPc=cameraKm/galactic::parsecKm;
-                    caption(objectValues_[3],cameraPc>=1000 ? std::format(L"{:.2f} kpc",cameraPc/1000.) :
-                        cameraPc>=.01 ? std::format(L"{:.2f} pc",cameraPc) :
-                        cameraKm>=galactic::auKm*.01 ? std::format(L"{:.2f} AE",cameraKm/galactic::auKm) : std::format(L"{:.0f} km",cameraKm));
-                    caption(objectPosition_,model ? L"Hypothetische Darstellung\r\nModellposition und Erscheinungsbild." :
-                        obj.referenceEpoch ? L"Karte · J2019.5\r\nKatalogastrometrie · ICRS" :
-                        id==galactic::orion ? L"Distanz aus VLBA-Parallaxen\r\nGas und Staub stilisiert." :
-                        id==galactic::galacticCenter ? L"Richtung zu Sagittarius A*\r\nSternlicht und Staub modelliert." :
-                        L"Kataloganker und Strukturmodell\r\nSpiralarme und Staub rekonstruiert.");
-                    caption(objectSource_,model ? L"PaperEngine · Nicht beobachtet" :
-                        id>=galactic::proxima ? std::wstring(obj.source) : L"NASA · McConnachie · Strukturmodell");
+                    showGalactic(galacticReadout(p.galacticTarget, p.logDistance));
                 } else if(p.focusSatellite && p.satelliteGroup && p.focusBody==solar::earth && !IsRectEmpty(&infoArea_)) {
                     const auto* sat=scene->satelliteCatalog().find(p.focusSatellite);
                     caption(objectName_,winrt::to_hstring(scene->objectName(solar::count+p.focusSatellite)));
