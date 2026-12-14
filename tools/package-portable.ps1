@@ -52,7 +52,7 @@ $files = [ordered]@{
     'SGP4-NOTICE.txt' = Join-Path $build 'SGP4-NOTICE.txt'
     'ERFA-LICENSE.txt' = Join-Path $build 'ERFA-LICENSE.txt'
     'horizons-v1.bin' = Join-Path $build 'horizons-v1.bin'
-    'README.txt' = Join-Path $root 'docs/distribution/README.Portable.txt'
+    'README.txt' = Join-Path $root 'docs/distribution/portable.md'
 }
 
 $stage = Join-Path $build ([guid]::NewGuid().ToString())

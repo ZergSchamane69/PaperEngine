@@ -1,4 +1,5 @@
 PaperEngine | Portable for Windows x64
+======================================
 
 Extract the entire archive and keep both executables and data files together.
 Quit any other PaperEngine instance first. Open PaperEngine.Manager.exe,
@@ -8,6 +9,7 @@ to save a preset. Closing the manager leaves the wallpaper running. Choose
 “PaperEngine beenden” from the tray or under “Allgemein” to quit.
 
 Requirements and storage
+------------------------
 
 Use an interactive Windows 11 x64 Explorer session with at least one display
 and a Direct3D 11 driver with BGRA support. The build uses SSE2, DXGI,
@@ -23,6 +25,7 @@ PaperEngine.exe opens the manager by default. Use --preview for a separate
 preview, --desktop for a direct start and --stop to stop the runtime.
 
 Cosmic Explorer
+---------------
 
 Zoom out or focus a galaxy in the destination list. “Zur Erde” returns to
 Earth. Under “Zeit …”, use “Zeit setzen” for a paused date, “Jetzt” for UTC,
@@ -31,6 +34,7 @@ a group and press “Bahndaten aktualisieren”. Try “Nur ISS”, “Echtzeit�
 “Verfolgen”. Downloads are cached under Cache\satellites in the profile.
 
 Data credits
+------------
 
 Keep horizons-v1.bin beside both executables. PaperEngine samples and
 interpolates geometric body centres from NASA/JPL Solar System Dynamics,
