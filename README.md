@@ -1,37 +1,19 @@
 # PaperEngine
 
-PaperEngine draws animated ASCII wallpapers behind the icons on a Windows 11 desktop. A single scene spans the monitors, with one simulation time and a separate output per display. The native C++20 manager previews changes before you apply them.
+![Saturn’s rings stretching across three Windows displays, with a portrait display on the left](docs/screenshots/saturn-desktop.png)
 
-![Saturn and its rings in the Cosmic Explorer preview](docs/benchmarks/cosmic-explorer/saturn-manager.png)
+**[Build and start](BUILD-QUICKSTART.md) · [Controls and presets](docs/usage.md) · [Architecture](docs/architecture/README.md)**
 
-## Run it from source
+PaperEngine turns your Windows 11 desktop into one continuous ASCII wallpaper. Each monitor shows a different part of the same scene, even when displays have different sizes, resolutions or orientations. The image above combines three real wallpaper outputs in their calibrated positions.
 
-Use an unlocked Windows 11 x64 desktop with the [build prerequisites](BUILD-QUICKSTART.md). Close PaperEngine from the tray first. From PowerShell in this directory, build Release, run the tests and open the manager.
+**Cosmic Explorer** lets you fly through the scene. Scroll to zoom, drag to orbit and double-click a planet to follow it. Change the date to watch an eclipse, then apply the view to your desktop. Press **Ctrl+Alt+Space** to interact with the wallpaper and **Esc** to return to your icons.
 
-```powershell
-.\tools\build.cmd
-if ($LASTEXITCODE -eq 0) { .\build\windows-release\PaperEngine.Manager.exe }
-```
+## Inside Cosmic Explorer
 
-Open **Explorer** to explore the solar system, or choose **Bibliothek** for waves, the torus, particles, planets and clips. **Aktivieren** starts the wallpaper. **Übernehmen** applies edits. Closing the manager leaves the wallpaper running. Use **PaperEngine beenden** in the tray to quit.
+| Solar system | Jupiter’s Great Red Spot | Saturn’s rings |
+|:---:|:---:|:---:|
+| [![Planet orbits in the manager preview](docs/screenshots/solar-system.png)](docs/screenshots/solar-system.png) | [![Jupiter rendered in ASCII](docs/screenshots/jupiter.png)](docs/screenshots/jupiter.png) | [![Saturn in the manager preview](docs/screenshots/saturn.png)](docs/screenshots/saturn.png) |
 
-For a short standalone preview without activating a wallpaper, close the manager and runtime and run
+Start with the [Windows quickstart](BUILD-QUICKSTART.md#windows-desktop). The app uses German control labels. The [English guide](docs/usage.md) uses those labels so you can follow along.
 
-```powershell
-.\build\windows-release\PaperEngine.exe --preview --seconds 5 --config .\examples\torus.json
-```
-
-[Build, targeted tests and packaging](BUILD-QUICKSTART.md) · [Controls, clips and configuration](docs/usage.md) · [Changelog](CHANGELOG.md)
-
-## Read the code
-
-| Start here | What to follow |
-|---|---|
-| [Animation](src/animation.cpp) | Follow `prepare` and `readTile` from shared scene time to visible cells. |
-| [Runtime](src/app.cpp) | Scheduling, selection changes, pause and recovery. [Desktop](src/desktop.cpp) owns shell placement. |
-| [Renderer](src/render.cpp) | Direct3D 11, DXGI, Direct2D and DirectWrite output per monitor. |
-| [Cosmic Explorer](src/solar_explorer.cpp) | Sampling, projection and scene layers. [Astronomical time](src/astronomical_time.cpp) builds independently. |
-| [Manager](src/manager/main.cpp) | Win32 controls, [preview](src/manager/preview.cpp) and [readout formatting](src/manager/scene_readout.hpp). |
-| [Configuration](src/config.cpp) | Validation, [local storage](src/control/store.cpp) and [control pipe](src/control/pipe.cpp). |
-
-See the [architecture guide](docs/architecture/README.md) for module boundaries and the [maintenance audit](docs/audits/2026-12-14-maintenance.md) for test coverage and remaining risks.
+[Source map](docs/architecture/README.md#source-map) · [Headless clock tests](BUILD-QUICKSTART.md#headless-time-library) · [Changelog](CHANGELOG.md)
