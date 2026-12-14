@@ -66,49 +66,49 @@ The review searched tracked filenames, Python module imports, C++ and resource r
 | `tools/planetary-albedo.py` | Generate surface maps | Planetary data notes and `rendering/planetary_material.cpp`. Default destination follows the move. | Keep | Medium |
 | `tools/eclipse-audit-reference.py` | Independent ERFA and DE440s check | Referenced by the eclipse accuracy audit. Requires external data. | Keep | Medium |
 | `tools/horizons-data.py` | Generate Horizons table, manifest and reference vectors | Produces the offline data used by the app and astronomy tests. Manual network tool. | Keep | High |
-| `tools/satellite-reference.py` | Independent ISS propagation check | Reads `tests/satellite-iss.csv` and an IERS input. Documented in the SGP4 research. | Keep | Medium |
+| `tools/satellite-reference.py` | Independent ISS propagation check | Reads `tests/fixtures/satellite-iss.csv` and an IERS input. Documented in the SGP4 research. | Keep | Medium |
 
 ### Automated tests and shared probes
 
 | Path | Purpose | Evidence of use or non-use | Recommendation | Risk |
 |---|---|---|---|---|
-| `tests/animation_switch.py` | Live selection and pause | CTest `animation_switch` | Keep | High |
-| `tests/clip_files.py` | Clip file round trips and rejection | CTest `clip_files` | Keep | High |
-| `tests/lifecycle.ps1` | Runtime startup and shutdown | CTest `lifecycle` | Keep | High |
-| `tests/manager_integration.py` | Preview pixels and IPC | CTest `manager_integration` and imports from desktop journeys | Keep | High |
-| `tests/offset_preview.py` | Preview pixels for offset and calibrated fixtures | Three default CTest cases and shared capture helpers | Keep | High |
-| `tests/reference_raster.py` | Magnified DirectWrite raster comparison | CTest `reference_wave_raster` | Keep | High |
-| `tests/topology_recovery.py` | Simulated display changes | CTest `topology_recovery` and `calibrated_hotplug` | Keep | High |
-| `tests/recovery_resources.py` | GUI and input resource accounting | Imported by `topology_recovery.py` | Keep | High |
-| `tests/desktop_probe.py` | Discover shell views and sample glyph masks | Imported by manager, preview, recovery and desktop tests. Also runs directly. | Keep | High |
-| `tests/cover_windows.py` | Bounded coverage window | Used by measure, events and expose helpers | Keep | High |
-| `tests/expose_desktop.py` | Temporarily expose covered displays | Called by measure and multiple desktop journeys | Keep | High |
-| `tests/cpu_sampling.py` | Process accounting samples | `tools/measure.ps1` selects it for CPU sampling | Keep | Medium |
-| `tests/events_tray.ps1` | Tray interaction helper | `events_desktop.py` invokes it | Keep | Medium |
-| `tests/icon_probe.ps1` | Check desktop icon selection and restoration | Accepts a list HWND. No direct caller found. Distinct from a wallpaper pixel test. | Keep pending manual workflow check | Medium |
+| `tests/desktop/animation_switch.py` | Live selection and pause | CTest `animation_switch` | Keep | High |
+| `tests/unit/clip_files.py` | Clip file round trips and rejection | CTest `clip_files` | Keep | High |
+| `tests/desktop/lifecycle.ps1` | Runtime startup and shutdown | CTest `lifecycle` | Keep | High |
+| `tests/desktop/manager_integration.py` | Preview pixels and IPC | CTest `manager_integration` and imports from desktop journeys | Keep | High |
+| `tests/desktop/offset_preview.py` | Preview pixels for offset and calibrated fixtures | Three default CTest cases and shared capture helpers | Keep | High |
+| `tests/desktop/reference_raster.py` | Magnified DirectWrite raster comparison | CTest `reference_wave_raster` | Keep | High |
+| `tests/desktop/topology_recovery.py` | Simulated display changes | CTest `topology_recovery` and `calibrated_hotplug` | Keep | High |
+| `tests/desktop/recovery_resources.py` | GUI and input resource accounting | Imported by `topology_recovery.py` | Keep | High |
+| `tests/desktop/desktop_probe.py` | Discover shell views and sample glyph masks | Imported by manager, preview, recovery and desktop tests. Also runs directly. | Keep | High |
+| `tests/desktop/cover_windows.py` | Bounded coverage window | Used by measure, events and expose helpers | Keep | High |
+| `tests/desktop/expose_desktop.py` | Temporarily expose covered displays | Called by measure and multiple desktop journeys | Keep | High |
+| `tests/desktop/cpu_sampling.py` | Process accounting samples | `tools/measure.ps1` selects it for CPU sampling | Keep | Medium |
+| `tests/desktop/events_tray.ps1` | Tray interaction helper | `events_desktop.py` invokes it | Keep | Medium |
+| `tests/desktop/icon_probe.ps1` | Check desktop icon selection and restoration | Accepts a list HWND. No direct caller found. Distinct from a wallpaper pixel test. | Keep pending manual workflow check | Medium |
 
 ### Manual validation and historical fixtures
 
 | Path | Purpose | Evidence of use or non-use | Recommendation | Risk |
 |---|---|---|---|---|
-| `tests/benchmark_fixtures.py` | Deterministic 020 workloads | Its output naming matches `validate-timing.ps1`. No direct runner found. | Move with the historical timing helper after review | Medium |
-| `tests/astronomical_desktop.py` | Time dialog and source changes | Standalone Windows journey. Uses the calibrated example and shared preview helpers. | Keep | Medium |
-| `tests/desktop_interaction.py` | Native gestures and hotkey | Also imported by events, galactic and satellite tests | Keep | High |
-| `tests/events_desktop.py` | Events, tray, local sky and timeline | Standalone stages and a separate tray helper. Local-site stage requires a clean observer store. | Keep | High |
-| `tests/galactic_desktop.py` | Target controls and galactic views | Manual entry point with real wallpaper and preview checks | Keep | Medium |
-| `tests/galactic_zoom.py` | Rapid wheel sequence | Uses desktop interaction and runtime state. No CTest caller found. | Keep | Medium |
-| `tests/night_lights_desktop.py` | Day and night output comparison | Explicit manager and desktop capture workflow | Keep | Medium |
-| `tests/physical_seam_probe.py` | Two-build physical seam comparison | Imported by wave band probe and reads two older calibration variants | Keep | High |
-| `tests/planet_desktop.py` | Repeatable planet poses and HWND capture | Shared window reader used by solar and stellar journeys | Keep | High |
-| `tests/planetary_visuals_desktop.py` | Planet and ring captures | Supports the documented gallery and provides helpers for later journeys | Keep | High |
-| `tests/portable_release.py` | ZIP contents and first use | Separate release script. Its runtime state helpers have several importers. | Keep | High |
-| `tests/recovery_probe.py` | Observe a running test PID | Recovery plan reference. Operates independently of the synthetic topology runner. | Keep | Medium |
-| `tests/satellite_desktop.py` | Native satellite controls and state | Standalone journey using desktop and manager helpers | Keep | Medium |
-| `tests/solar_navigation.py` | Zoom, focus and return to Earth | Standalone camera journey using actual preview pixels. No automated caller found. | Keep | Medium |
-| `tests/stability_probe.py` | Long-duration process sampling | Earlier implementation plan describes the sustained run. No CTest registration. | Keep | Medium |
-| `tests/stellar_approach_desktop.py` | Sirius approach comparison | Separate reference and candidate poses in a manual test | Keep | Medium |
-| `tests/stellar_desktop.py` | Search, aliases and catalog destinations | Checks HIP search and distinct Alpha Centauri targets. Different coverage from approach. | Keep | Medium |
-| `tests/wave_band_probe.py` | Calibrated seam pixel measurements | Cited in geometry research and imports the physical seam helper | Keep | Medium |
+| `tests/fixtures/benchmark_fixtures.py` | Deterministic 020 workloads | Its output naming matches `validate-timing.ps1`. No direct runner found. | Move with the historical timing helper after review | Medium |
+| `tests/desktop/astronomical_desktop.py` | Time dialog and source changes | Standalone Windows journey. Uses the calibrated example and shared preview helpers. | Keep | Medium |
+| `tests/desktop/desktop_interaction.py` | Native gestures and hotkey | Also imported by events, galactic and satellite tests | Keep | High |
+| `tests/desktop/events_desktop.py` | Events, tray, local sky and timeline | Standalone stages and a separate tray helper. Local-site stage requires a clean observer store. | Keep | High |
+| `tests/desktop/galactic_desktop.py` | Target controls and galactic views | Manual entry point with real wallpaper and preview checks | Keep | Medium |
+| `tests/desktop/galactic_zoom.py` | Rapid wheel sequence | Uses desktop interaction and runtime state. No CTest caller found. | Keep | Medium |
+| `tests/desktop/night_lights_desktop.py` | Day and night output comparison | Explicit manager and desktop capture workflow | Keep | Medium |
+| `tests/desktop/physical_seam_probe.py` | Two-build physical seam comparison | Imported by wave band probe and reads two older calibration variants | Keep | High |
+| `tests/desktop/planet_desktop.py` | Repeatable planet poses and HWND capture | Shared window reader used by solar and stellar journeys | Keep | High |
+| `tests/desktop/planetary_visuals_desktop.py` | Planet and ring captures | Supports the documented gallery and provides helpers for later journeys | Keep | High |
+| `tests/desktop/portable_release.py` | ZIP contents and first use | Separate release script. Its runtime state helpers have several importers. | Keep | High |
+| `tests/desktop/recovery_probe.py` | Observe a running test PID | Recovery plan reference. Operates independently of the synthetic topology runner. | Keep | Medium |
+| `tests/desktop/satellite_desktop.py` | Native satellite controls and state | Standalone journey using desktop and manager helpers | Keep | Medium |
+| `tests/desktop/solar_navigation.py` | Zoom, focus and return to Earth | Standalone camera journey using actual preview pixels. No automated caller found. | Keep | Medium |
+| `tests/desktop/stability_probe.py` | Long-duration process sampling | Earlier implementation plan describes the sustained run. No CTest registration. | Keep | Medium |
+| `tests/desktop/stellar_approach_desktop.py` | Sirius approach comparison | Separate reference and candidate poses in a manual test | Keep | Medium |
+| `tests/desktop/stellar_desktop.py` | Search, aliases and catalog destinations | Checks HIP search and distinct Alpha Centauri targets. Different coverage from approach. | Keep | Medium |
+| `tests/desktop/wave_band_probe.py` | Calibrated seam pixel measurements | Cited in geometry research and imports the physical seam helper | Keep | Medium |
 
 ### Examples and documentation
 
@@ -130,7 +130,7 @@ The review searched tracked filenames, Python module imports, C++ and resource r
 
 ## Screenshots and publication checks
 
-The [wide Saturn capture](../screenshots/saturn-desktop.png) combines the three native PaperEngine outputs at calibrated positions. Dark gaps represent areas outside the displays. The [Jupiter preview](../screenshots/jupiter.png) and wide capture come from the project's planetary visuals run. The [system](../screenshots/solar-system.png) and [Saturn](../screenshots/saturn.png) previews come from its Cosmic Explorer navigation run. These are historical application captures from the project, with procedural planet rendering. See the [planetary data notes](../research/v0.7.0-planetary-data.md), [capture script](../../tests/planetary_visuals_desktop.py) and [navigation test](../../tests/solar_navigation.py).
+The [wide Saturn capture](../screenshots/saturn-desktop.png) combines the three native PaperEngine outputs at calibrated positions. Dark gaps represent areas outside the displays. The [Jupiter preview](../screenshots/jupiter.png) and wide capture come from the project's planetary visuals run. The [system](../screenshots/solar-system.png) and [Saturn](../screenshots/saturn.png) previews come from its Cosmic Explorer navigation run. These are historical application captures from the project, with procedural planet rendering. See the [planetary data notes](../research/v0.7.0-planetary-data.md), [capture script](../../tests/desktop/planetary_visuals_desktop.py) and [navigation test](../../tests/desktop/solar_navigation.py).
 
 The four PNGs contain only image headers, pixel data and end markers. Visual inspection found no desktop UI, account names, coordinates or third-party photographs. No local desktop logs, personal monitor profiles or generated executables are included.
 

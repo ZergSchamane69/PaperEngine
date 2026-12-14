@@ -14,7 +14,7 @@ from desktop_probe import ancestor, api, at, create, destroy, find, gdi, get_dc,
 from manager_integration import get_control, includes, post, raw_pipe, send, until
 from portable_release import state
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 get_fg = api(user, "GetForegroundWindow", ptr)
 shell = api(user, "GetShellWindow", ptr)
 foreground = api(user, "SetForegroundWindow", w.BOOL, ptr)
@@ -61,7 +61,7 @@ def astro_positions():
     """Independent J2000 TDB vector fixture, converted to PaperEngine scene axes."""
     ids = {199: 1, 299: 2, 399: 3, 301: 4, 499: 5, 599: 6, 699: 7, 799: 8, 899: 9}
     result = {0: (0, 0, 0)}
-    with (ROOT / "tests/horizons-vectors.csv").open() as source:
+    with (ROOT / "tests/fixtures/horizons-vectors.csv").open() as source:
         for row in csv.DictReader(source):
             target = int(row["target"])
             if target in ids and float(row["jdTDB"]) == 2451545:

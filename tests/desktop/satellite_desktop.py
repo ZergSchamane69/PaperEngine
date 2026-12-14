@@ -22,7 +22,7 @@ def run(folder, out, online, expose):
     assert not find("PaperEngine.Manager", None) and not find("PaperEngine.Spanning.Controller", None)
     api(user, "SetProcessDpiAwarenessContext", w.BOOL, ptr)(-4)
     place = api(user, "SetWindowPos", w.BOOL, ptr, ptr, c.c_int, c.c_int, c.c_int, c.c_int, w.UINT)
-    profile = Path(__file__).resolve().parents[1] / "examples/calibration-27g2g8-wave.json"
+    profile = Path(__file__).resolve().parents[2] / "examples/calibration-27g2g8-wave.json"
     out.mkdir(parents=True, exist_ok=True)
     exe = folder / "PaperEngine.exe"
     runtime = subprocess.Popen([exe, "--config", profile, "--log", out / "satellite-desktop.log"])

@@ -20,7 +20,7 @@ from portable_release import select, state
 def run(folder, out, expose=False):
     api(user, "SetProcessDpiAwarenessContext", w.BOOL, ptr)(-4)
     assert not find("PaperEngine.Manager", None) and not find("PaperEngine.Spanning.Controller", None)
-    profile = Path(__file__).resolve().parents[1]/"examples"/"calibration-27g2g8-wave.json"
+    profile = Path(__file__).resolve().parents[2]/"examples"/"calibration-27g2g8-wave.json"
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         runtime = subprocess.Popen([folder/"PaperEngine.exe", "--config", profile, "--log", Path(tmp)/"test.log"])

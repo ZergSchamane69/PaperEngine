@@ -22,7 +22,7 @@ def mouse_point(x, y):
 def moon_offset(days):
     # Independent Horizons TLIST, geocentric ecliptic J2000 to scene axes.
     import csv
-    with Path(__file__).with_name("horizons-vectors.csv").open() as stream:
+    with (Path(__file__).resolve().parents[1] / "fixtures" / "horizons-vectors.csv").open() as stream:
         row = next(r for r in csv.DictReader(stream) if r["target"] == "301" and
                    float(r["jdTDB"]) == 2451545 + days and r["center"] == "399")
     return tuple(float(row[k]) for k in ("x_km", "z_km", "y_km"))

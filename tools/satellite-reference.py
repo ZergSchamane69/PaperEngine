@@ -12,7 +12,7 @@ from sgp4 import omm
 from sgp4.api import Satrec
 
 iers.conf.auto_download = False
-row = next(csv.DictReader((Path(__file__).resolve().parents[1] / "tests/satellite-iss.csv").open()))
+row = next(csv.DictReader((Path(__file__).resolve().parents[1] / "tests/fixtures/satellite-iss.csv").open()))
 satellite = Satrec()
 omm.initialize(satellite, row)
 t = Time(row["EPOCH"], scale="utc") + 30 * u.minute

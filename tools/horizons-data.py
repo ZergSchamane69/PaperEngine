@@ -94,7 +94,7 @@ def main():
     manifest = dict(firstJdTdb=FIRST, lastJdTdb=LAST, bytes=len(data),
                     sha256=hashlib.sha256(data).hexdigest(), tracks=metadata)
     (ROOT/"data"/"horizons-v1.json").write_text(json.dumps(manifest, indent=2)+"\n")
-    with (ROOT/"tests"/"horizons-vectors.csv").open("w", newline="") as stream:
+    with (ROOT/"tests"/"fixtures"/"horizons-vectors.csv").open("w", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow("target center jdTDB x_km y_km z_km vx_kms vy_kms vz_kms".split())
         writer.writerows(checks)

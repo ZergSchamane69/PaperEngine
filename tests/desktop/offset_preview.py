@@ -165,7 +165,7 @@ def check_preview(exe, renderer, captures, calibrated=False, measured=False):
                         "middle": (.25,0,1920,1080,(1,2,11,158)),
                         "right4k": (1920.25,-539.5,1920,1080,(161,162,250,318))}
         if measured:
-            profile = Path(__file__).resolve().parents[1]/"examples/calibration-27g2g8-4k.json"
+            profile = Path(__file__).resolve().parents[2]/"examples/calibration-27g2g8-4k.json"
             values = json.loads(profile.read_text())["calibration"]
             config = json.loads((folder/"config.json").read_text())
             config["calibration"] = {source:next(v for key,v in values.items() if model in key)

@@ -58,7 +58,7 @@ def save_desktop(runtime, out, filename="saturn-desktop.png", minimum_content=3)
 def validate(folder, out, expose):
     api(user,"SetProcessDpiAwarenessContext",w.BOOL,ptr)(-4)
     assert not find("PaperEngine.Spanning.Controller",None) and not find("PaperEngine.Manager",None)
-    profile = Path(__file__).resolve().parents[1]/"examples"/"calibration-27g2g8-wave.json"
+    profile = Path(__file__).resolve().parents[2]/"examples"/"calibration-27g2g8-wave.json"
     out.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory() as temp:
         tmp = Path(temp)

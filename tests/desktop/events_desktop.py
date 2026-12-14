@@ -106,7 +106,7 @@ def run(folder, out, annular=False, stage=""):
     if stage == "location":
         assert not observer_file.exists(), "Use a clean observer store for the public-coordinate smoke test"
     out.mkdir(parents=True, exist_ok=True)
-    profile = Path(__file__).resolve().parents[1] / "examples/calibration-27g2g8-wave.json"
+    profile = Path(__file__).resolve().parents[2] / "examples/calibration-27g2g8-wave.json"
     config = json.loads(profile.read_text(encoding="utf-8-sig"))
     config["schemaVersion"] = 2
     config["animation"] = {"type": "solar_explorer", "generatorVersion": 1, "focusBody": 0,

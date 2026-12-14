@@ -16,7 +16,7 @@ from planetary_visuals_desktop import capture_preview
 from planet_desktop import read_window
 from portable_release import state
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 TARGETS = ((1, "neighborhood"), (2, "inside"), (3, "milky-way"), (4, "local-group"), (5, "andromeda"))
 
 def group_m31(views):

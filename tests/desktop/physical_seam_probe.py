@@ -15,7 +15,7 @@ import time
 from desktop_probe import api, find, pid_of, ptr, user, view_windows, w
 from offset_preview import capture
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DESKTOP = [(-1440,-1236,0,1324),(0,0,1920,1080),(1920,-1080,5760,1080)]
 ROWS = (0,8,16,24,32,40,44)
 COLS = (-6,5,157,169,320)

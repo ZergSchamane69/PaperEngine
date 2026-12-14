@@ -19,7 +19,7 @@ def run(folder, evidence, reference=False):
     assert not find("PaperEngine.Manager", None) and not find("PaperEngine.Spanning.Controller", None)
     evidence.mkdir(parents=True, exist_ok=True)
     runtime = folder / "PaperEngine.exe"
-    config = Path(__file__).resolve().parents[1] / "examples/calibration-27g2g8-wave.json"
+    config = Path(__file__).resolve().parents[2] / "examples/calibration-27g2g8-wave.json"
     if reference:
         fixture = json.loads(config.read_text(encoding="utf-8-sig"))
         fixture["schemaVersion"] = 2

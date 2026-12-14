@@ -35,7 +35,7 @@ Paths below are relative to `%LOCALAPPDATA%\PaperEngine` or `%LOCALAPPDATA%\Pape
 |---|---|
 | `active.json` and `active.bak` | Format 1, store revision, last request ID, selection, profile and full config. |
 | `Library/items/<uuid>/manifest.json` | Manifest 1 with clip ID, name, local `clip.json`, preview and optional metadata. |
-| `Library/presets/<uuid>.json` | Preset ID, wallpaper ID, name and overrides. Legacy compatibility is tested in [manager_store](../../tests/manager_store.cpp). |
+| `Library/presets/<uuid>.json` | Preset ID, wallpaper ID, name and overrides. Legacy compatibility is tested in [manager_store](../../tests/unit/manager_store.cpp). |
 | `Library/profiles/<uuid>.json` | Profile 1 with calibration by device path. |
 | `Library/library-settings.json` | Favorites keyed by stable item or preset ID. |
 | `Cache/thumbnails/*.png` and `Cache/satellites` | Disposable preview images and offline orbital elements. |
@@ -54,7 +54,7 @@ Active time excludes full pauses. Playback anchors map it to integer microsecond
 
 Slot `n` starts at the grid origin plus `floor(n × clock units per second / fps)`. A late wake consumes the latest reached slot and skips missed ones. For a discrete boundary the scheduler can use a slot up to 1 ms early, capped at half a period. It waits until both slot and boundary have arrived. A 17/17/16 ms loop at 60 FPS can therefore run at 0, 17, 34, 50, 67 and 84 ms. After a delayed wake at 52 ms it evaluates the current frame directly.
 
-Track tick spacing, render duration including Present, ETW presents and correlated display changes separately. One successful DXGI call per changed visible target does not establish simultaneous scan-out. Recovered targets may redraw between ticks. See [timing tests](../../tests/timing_tests.cpp).
+Track tick spacing, render duration including Present, ETW presents and correlated display changes separately. One successful DXGI call per changed visible target does not establish simultaneous scan-out. Recovered targets may redraw between ticks. See [timing tests](../../tests/unit/timing_tests.cpp).
 
 <a id="vertikaler-monitorversatz"></a>
 <a id="projektion-und-diagnose-in-v022"></a>
@@ -65,7 +65,7 @@ Native display rectangles are half-open. Negative origins are valid. Subtract th
 
 The [desk profile template](../../examples/calibration-27g2g8-wave.json) uses placeholder device IDs for a portrait PL2792Q, the central 27G2G8 and an LG HDR 4K at 150% Windows scaling. The center and right visible lower edges align. The LG top sits 53 mm higher. Gaps are 10 mm and 20 mm. `scale` and optional `scaleY` map world units to pixels. Offsets locate the origin. `referenceRaster` preserves reference sampling during magnification. Windows DPI alone cannot determine these distances.
 
-The physical map starts at the minimum unrounded world coordinates. [Diagnostic diagonals](../../examples/calibration-27g2g8-diagnostic-map.json) cross the shared vertical strip when possible. The synthetic offset test moves the left origin from (−1440, −1236) to (−1440, 137) beside a 1920 × 1080 center. Only rows 137 through 1079 touch the center. See the [offset test](../../tests/offset_preview.py).
+The physical map starts at the minimum unrounded world coordinates. [Diagnostic diagonals](../../examples/calibration-27g2g8-diagnostic-map.json) cross the shared vertical strip when possible. The synthetic offset test moves the left origin from (−1440, −1236) to (−1440, 137) beside a 1920 × 1080 center. Only rows 137 through 1079 touch the center. See the [offset test](../../tests/desktop/offset_preview.py).
 
 ## Windows lifecycle
 

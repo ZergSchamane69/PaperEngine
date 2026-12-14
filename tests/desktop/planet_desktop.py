@@ -43,7 +43,7 @@ def select_preset(root, title):
 
 
 def record(exe, manager, out):
-    project = Path(__file__).resolve().parents[1]
+    project = Path(__file__).resolve().parents[2]
     profile = project/"examples"/"calibration-27g2g8-wave.json"
     base = json.loads(profile.read_text(encoding="utf8"))
     report = {"profileSHA256":hashlib.sha256(profile.read_bytes()).hexdigest(),
