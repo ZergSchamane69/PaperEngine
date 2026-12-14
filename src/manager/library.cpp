@@ -14,6 +14,13 @@ json::JsonObject preferences(const std::filesystem::path& root) try {
     const auto path = root/L"library-settings.json";
     return control::isPlainFile(path) ? readJson(path,control::maxFrame) : json::JsonObject{};
 } catch (...) { return {}; }
+json::JsonObject favoriteSettings(const json::JsonObject& settings) {
+    // GetNamedObject's default only covers missing keys, not a wrong JSON type.
+    if (!settings.HasKey(L"favorites")) return {};
+    const auto value = settings.GetNamedValue(L"favorites");
+    if (value.ValueType() != json::JsonValueType::Object) return {};
+    return settings.GetNamedObject(L"favorites");
+}
 void scan(const std::filesystem::path& folder,const auto& read) {
     if (!control::isPlainFile(folder,true)) return;
     std::error_code error;
@@ -148,7 +155,7 @@ std::vector<Item> library(const std::filesystem::path& root) {
         presets.push_back(std::move(item));
     });
     items.insert(items.end(),std::make_move_iterator(presets.begin()),std::make_move_iterator(presets.end()));
-    const auto favorites = preferences(root).GetNamedObject(L"favorites",json::JsonObject{});
+    const auto favorites = favoriteSettings(preferences(root));
     for (auto& item : items) {
         try { item.favorite = favorites.GetNamedBoolean(item.preset.empty() ? item.id : item.preset,false); }
         catch (...) {}
@@ -251,7 +258,7 @@ void setFavorite(std::wstring_view id,bool favorite,const std::filesystem::path&
     winCheck(raw!=INVALID_HANDLE_VALUE,"lock library settings");
     Handle lock(raw);
     auto prefs = preferences(root);
-    auto favorites = prefs.GetNamedObject(L"favorites",json::JsonObject{});
+    auto favorites = favoriteSettings(prefs);
     favorites.SetNamedValue(id,json::JsonValue::CreateBooleanValue(favorite));
     prefs.SetNamedValue(L"favorites",favorites);
     control::writeJson(root/L"library-settings.json",prefs);

@@ -59,7 +59,14 @@ int main() try {
     check(item!=items.end(),"import is missing from catalog");
     auto settingsPatch = json::JsonObject::Parse(LR"({"playback":{"speedPermille":1250}})");
     const auto preset = savePreset(*item,L"Segel schnell",settingsPatch,libraryDir);
+    const auto preferencesFile = libraryDir/L"library-settings.json";
+    writeJson(preferencesFile,json::JsonObject::Parse(LR"({"favorites":42,"other":17})"));
+    check(library(libraryDir).size()==items.size()+1,"invalid favorites hid the catalog or new preset");
+    check(readJson(preferencesFile,maxFrame).GetNamedNumber(L"favorites")==42,
+          "listing the catalog rewrote preferences");
     setFavorite(first,true,libraryDir);
+    check(readJson(preferencesFile,maxFrame).GetNamedNumber(L"other")==17,
+          "repairing favorites discarded unrelated preferences");
     items = library(libraryDir);
     item = std::ranges::find(items,first,&Item::id);
     auto savedPreset = std::ranges::find(items,preset,&Item::preset);
