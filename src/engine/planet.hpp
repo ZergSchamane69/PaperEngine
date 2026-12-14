@@ -1,6 +1,6 @@
 #pragma once
 #include "procedural.hpp"
-#include "earth_material.hpp"
+#include "rendering/earth_material.hpp"
 
 namespace paper {
 class Planet {

@@ -1,7 +1,7 @@
 #include "eclipse_science.hpp"
 #include "astronomical_time.hpp"
 #include "ephemerides.hpp"
-#include "planetary_lighting.hpp"
+#include "rendering/planetary_lighting.hpp"
 #include <erfa.h>
 #include <erfam.h>
 #include <algorithm>

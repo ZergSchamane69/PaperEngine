@@ -34,6 +34,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--output", type=Path,
-                        default=Path(__file__).resolve().parents[1]/"src/planetary_albedo.inc")
+                        default=Path(__file__).resolve().parents[1]/"src/rendering/planetary_albedo.inc")
     args = parser.parse_args()
     bake(args.folder, args.output)

@@ -1,4 +1,4 @@
-#include "solar_explorer.hpp"
+#include "explorer/solar_explorer.hpp"
 #include <iostream>
 #include <filesystem>
 void measureGalacticFrames(const std::filesystem::path&);

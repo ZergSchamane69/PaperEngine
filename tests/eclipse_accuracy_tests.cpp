@@ -1,9 +1,9 @@
-#include "astronomical_time.hpp"
-#include "astronomical_events.hpp"
-#include "eclipse_science.hpp"
-#include "earth_night.hpp"
-#include "planetary_lighting.hpp"
-#include "solar_explorer.hpp"
+#include "explorer/astronomical_time.hpp"
+#include "explorer/astronomical_events.hpp"
+#include "explorer/eclipse_science.hpp"
+#include "rendering/earth_night.hpp"
+#include "rendering/planetary_lighting.hpp"
+#include "explorer/solar_explorer.hpp"
 #include <chrono>
 #include <filesystem>
 #include <fstream>

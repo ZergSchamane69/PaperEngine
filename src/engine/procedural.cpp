@@ -1,6 +1,6 @@
 #include "procedural.hpp"
 #include "planet.hpp"
-#include "solar_explorer.hpp"
+#include "explorer/solar_explorer.hpp"
 #include <algorithm>
 #include <cmath>
 #include <limits>

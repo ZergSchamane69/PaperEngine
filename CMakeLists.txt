@@ -20,7 +20,7 @@ add_library(paper_erfa STATIC third_party/erfa/cal2jd.c third_party/erfa/jd2cal.
   third_party/erfa/erfadatextra.c third_party/erfa/dtf2d.c third_party/erfa/d2dtf.c third_party/erfa/d2tf.c
   third_party/erfa/utctai.c third_party/erfa/taiutc.c)
 target_include_directories(paper_erfa PUBLIC third_party/erfa)
-add_library(paper_time STATIC src/astronomical_time.cpp)
+add_library(paper_time STATIC src/explorer/astronomical_time.cpp)
 target_include_directories(paper_time PUBLIC src)
 target_link_libraries(paper_time PRIVATE paper_erfa)
 
@@ -48,13 +48,13 @@ target_sources(paper_erfa PRIVATE
   third_party/erfa/pom00.c third_party/erfa/rx.c third_party/erfa/rxr.c third_party/erfa/ry.c
   third_party/erfa/rz.c third_party/erfa/s06.c third_party/erfa/sp00.c third_party/erfa/xys06a.c)
 
-add_library(paper_core src/core.cpp src/animation.cpp src/geometry.cpp src/clip.cpp src/torus.cpp
-  src/parameters.cpp src/procedural.cpp src/vortex.cpp src/universe.cpp src/planet.cpp src/earth_material.cpp src/earth_night.cpp src/solar_system.cpp src/planetary_lighting.cpp src/planetary_material.cpp src/solar_explorer.cpp src/galactic.cpp src/stellar_scene.cpp src/galaxy_field.cpp)
+add_library(paper_core src/engine/core.cpp src/engine/animation.cpp src/engine/geometry.cpp src/engine/clip.cpp src/engine/torus.cpp
+  src/engine/parameters.cpp src/engine/procedural.cpp src/engine/vortex.cpp src/engine/universe.cpp src/engine/planet.cpp src/rendering/earth_material.cpp src/rendering/earth_night.cpp src/explorer/solar_system.cpp src/rendering/planetary_lighting.cpp src/rendering/planetary_material.cpp src/explorer/solar_explorer.cpp src/explorer/galactic.cpp src/explorer/stellar_scene.cpp src/explorer/galaxy_field.cpp)
 add_library(paper_sgp4 STATIC third_party/sgp4/SGP4.cpp)
 target_include_directories(paper_sgp4 PUBLIC third_party/sgp4)
-target_sources(paper_core PRIVATE src/earth_orientation.cpp src/eclipse_science.cpp src/astronomical_events.cpp src/local_sky.cpp
-  src/satellites.cpp src/satellite_scene.cpp src/satellite_catalog.cpp src/user_paths.cpp
-  src/ephemerides.cpp src/solar_interaction.cpp)
+target_sources(paper_core PRIVATE src/explorer/earth_orientation.cpp src/explorer/eclipse_science.cpp src/explorer/astronomical_events.cpp src/explorer/local_sky.cpp
+  src/explorer/satellites.cpp src/explorer/satellite_scene.cpp src/explorer/satellite_catalog.cpp src/runtime/user_paths.cpp
+  src/explorer/ephemerides.cpp src/explorer/solar_interaction.cpp)
 target_link_libraries(paper_core PUBLIC paper_time PRIVATE paper_erfa paper_sgp4 bcrypt shell32 ole32)
 target_include_directories(paper_core PUBLIC src)
 configure_file(data/horizons-v1.bin horizons-v1.bin COPYONLY)
@@ -76,15 +76,15 @@ if(PAPER_PORTABLE)
   target_compile_definitions(paper_windows INTERFACE PAPER_PORTABLE)
 endif()
 target_link_libraries(paper_windows INTERFACE paper_core windowsapp dwmapi shcore shell32 wtsapi32)
-add_library(paper_selection STATIC src/config.cpp src/clip_file.cpp src/platform.cpp src/selection_loader.cpp)
+add_library(paper_selection STATIC src/runtime/config.cpp src/runtime/clip_file.cpp src/runtime/platform.cpp src/runtime/selection_loader.cpp)
 target_link_libraries(paper_selection PUBLIC paper_windows)
-add_library(paper_render STATIC src/render.cpp)
+add_library(paper_render STATIC src/rendering/render.cpp)
 target_link_libraries(paper_render PUBLIC paper_selection d3d11 dxgi d2d1 dwrite)
 add_library(paper_control STATIC src/control/pipe.cpp src/control/store.cpp)
 target_link_libraries(paper_control PUBLIC paper_windows advapi32 ole32)
-add_library(paper_runtime OBJECT src/app.cpp src/desktop.cpp src/desktop_input.cpp src/tray.cpp)
+add_library(paper_runtime OBJECT src/runtime/app.cpp src/runtime/desktop.cpp src/runtime/desktop_input.cpp src/runtime/tray.cpp)
 target_link_libraries(paper_runtime PUBLIC paper_render paper_control)
-add_executable(PaperEngine WIN32 src/display.cpp)
+add_executable(PaperEngine WIN32 src/runtime/display.cpp)
 target_link_libraries(PaperEngine PRIVATE paper_runtime)
 add_executable(PaperEngineManager WIN32 src/manager/main.cpp src/manager/preview.cpp src/manager/connection.cpp
   src/manager/library.cpp src/manager/thumbnails.cpp src/manager/time_controls.rc src/manager/satellite_dialog.cpp src/manager/satellite_download.cpp
@@ -110,14 +110,14 @@ function(paper_version_resource target filename description)
   set(PAPER_RC_FILENAME "${filename}")
   set(PAPER_RC_DESCRIPTION "${description}")
   set(resource "${CMAKE_CURRENT_BINARY_DIR}/${target}-version.rc")
-  configure_file(src/version.rc.in "${resource}" @ONLY)
+  configure_file(src/runtime/version.rc.in "${resource}" @ONLY)
   target_sources(${target} PRIVATE "${resource}")
 endfunction()
 paper_version_resource(PaperEngine "PaperEngine.exe" "PaperEngine Wallpaper Engine")
 paper_version_resource(PaperEngineManager "PaperEngine.Manager.exe" "PaperEngine Wallpaper Manager")
 
 if(MSVC)
-  target_link_options(paper_runtime INTERFACE "/MANIFEST:EMBED" "/MANIFESTINPUT:${CMAKE_CURRENT_SOURCE_DIR}/src/windows.manifest")
+  target_link_options(paper_runtime INTERFACE "/MANIFEST:EMBED" "/MANIFESTINPUT:${CMAKE_CURRENT_SOURCE_DIR}/src/runtime/windows.manifest")
   target_link_options(PaperEngineManager PRIVATE "/MANIFEST:EMBED" "/MANIFESTINPUT:${CMAKE_CURRENT_SOURCE_DIR}/src/manager/manager.manifest")
   target_compile_options(paper_windows INTERFACE /W4 /permissive- /EHsc)
   target_compile_options(paper_time PRIVATE /W4 /permissive-)
@@ -195,7 +195,7 @@ if(BUILD_TESTING)
   add_test(NAME lifecycle COMMAND powershell -NoProfile -ExecutionPolicy Bypass -File
     "${CMAKE_CURRENT_SOURCE_DIR}/tests/lifecycle.ps1" -Exe "$<TARGET_FILE:PaperEngine>")
   find_package(Python3 REQUIRED COMPONENTS Interpreter)
-  add_executable(clip_file_tests tests/clip_file_tests.cpp src/clip_file.cpp)
+  add_executable(clip_file_tests tests/clip_file_tests.cpp src/runtime/clip_file.cpp)
   target_link_libraries(clip_file_tests PRIVATE paper_core windowsapp)
   add_test(NAME clip_files COMMAND "${Python3_EXECUTABLE}" -B
     "${CMAKE_CURRENT_SOURCE_DIR}/tests/clip_files.py" "${CMAKE_CURRENT_SOURCE_DIR}/tools/clip.py" "$<TARGET_FILE:clip_file_tests>")

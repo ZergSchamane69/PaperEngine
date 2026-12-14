@@ -61,6 +61,6 @@ def build(source, output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
-    parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[1]/"src/earth_night_data.inc")
+    parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[1]/"src/rendering/earth_night_data.inc")
     args = parser.parse_args()
     build(args.source, args.output)

@@ -1,6 +1,6 @@
 #pragma once
 #include "eclipse_science.hpp"
-#include "planetary_lighting.hpp"
+#include "rendering/planetary_lighting.hpp"
 #include <span>
 
 namespace paper::astro {

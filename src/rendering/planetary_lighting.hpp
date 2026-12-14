@@ -1,5 +1,5 @@
 #pragma once
-#include "solar_system.hpp"
+#include "explorer/solar_system.hpp"
 #include <optional>
 
 namespace paper::solar {

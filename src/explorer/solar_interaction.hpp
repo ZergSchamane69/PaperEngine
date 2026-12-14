@@ -1,5 +1,5 @@
 #pragma once
-#include "planetary_material.hpp"
+#include "rendering/planetary_material.hpp"
 #include "galactic.hpp"
 #include <memory>
 

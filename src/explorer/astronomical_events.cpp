@@ -1,6 +1,6 @@
 #include "astronomical_events.hpp"
 #include "astronomical_time.hpp"
-#include "earth_night.hpp"
+#include "rendering/earth_night.hpp"
 #include "ephemerides.hpp"
 #include <erfa.h>
 #include <erfam.h>

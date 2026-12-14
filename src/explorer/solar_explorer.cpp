@@ -1,5 +1,5 @@
 #include "solar_explorer.hpp"
-#include "earth_night.hpp"
+#include "rendering/earth_night.hpp"
 #include <algorithm>
 #include <cmath>
 #include <numbers>

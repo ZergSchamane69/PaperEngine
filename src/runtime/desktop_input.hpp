@@ -1,6 +1,6 @@
 #pragma once
 #include "platform.hpp"
-#include "solar_interaction.hpp"
+#include "explorer/solar_interaction.hpp"
 #include <functional>
 
 namespace paper {

@@ -1,6 +1,6 @@
 #include "config.hpp"
 #include "selection_loader.hpp"
-#include "render.hpp"
+#include "rendering/render.hpp"
 #include "control/store.hpp"
 #include "tray.hpp"
 #include "desktop_input.hpp"

@@ -1,4 +1,4 @@
-#include "solar_interaction.hpp"
+#include "explorer/solar_interaction.hpp"
 #include <iostream>
 #include <stdexcept>
 

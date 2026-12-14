@@ -1,6 +1,6 @@
-#include "satellites.hpp"
-#include "solar_interaction.hpp"
-#include "astronomical_time.hpp"
+#include "explorer/satellites.hpp"
+#include "explorer/solar_interaction.hpp"
+#include "explorer/astronomical_time.hpp"
 #include <fstream>
 #include <iostream>
 #include <stdexcept>

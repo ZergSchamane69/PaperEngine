@@ -1,5 +1,5 @@
 #pragma once
-#include "earth_material.hpp"
+#include "rendering/earth_material.hpp"
 #include "astronomical_time.hpp"
 #include "astronomical_events.hpp"
 #include "local_sky.hpp"

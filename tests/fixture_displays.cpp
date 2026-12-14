@@ -1,5 +1,5 @@
 // Linked only into the CTest executable. Production links the real display provider.
-#include "platform.hpp"
+#include "runtime/platform.hpp"
 #include <cstdlib>
 #include <fstream>
 #include <memory>

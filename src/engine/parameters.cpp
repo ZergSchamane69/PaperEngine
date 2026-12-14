@@ -1,5 +1,5 @@
 #include "parameters.hpp"
-#include "galactic.hpp"
+#include "explorer/galactic.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstdint>

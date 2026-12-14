@@ -3,7 +3,7 @@
 #include "torus.hpp"
 #include "procedural.hpp"
 #include "planet.hpp"
-#include "solar_explorer.hpp"
+#include "explorer/solar_explorer.hpp"
 #include <array>
 #include <variant>
 

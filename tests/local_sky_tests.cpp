@@ -1,8 +1,8 @@
-#include "astronomical_events.hpp"
-#include "astronomical_time.hpp"
+#include "explorer/astronomical_events.hpp"
+#include "explorer/astronomical_time.hpp"
 #include "control/store.hpp"
 #include "manager/location.hpp"
-#include "solar_explorer.hpp"
+#include "explorer/solar_explorer.hpp"
 #include <iomanip>
 #include <iostream>
 #include <numbers>

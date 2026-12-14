@@ -3,10 +3,10 @@
 #include "satellite_dialog.hpp"
 #include <format>
 #include "time_controls.h"
-#include "ephemerides.hpp"
+#include "explorer/ephemerides.hpp"
 #include "library.hpp"
 #include "connection.hpp"
-#include "selection_loader.hpp"
+#include "runtime/selection_loader.hpp"
 #include "location.hpp"
 #include "thumbnails.hpp"
 #include <commctrl.h>

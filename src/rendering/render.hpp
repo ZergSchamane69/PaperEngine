@@ -1,5 +1,5 @@
 #pragma once
-#include "platform.hpp"
+#include "runtime/platform.hpp"
 #include <memory>
 
 namespace paper {

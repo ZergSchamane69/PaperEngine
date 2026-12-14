@@ -1,5 +1,5 @@
-#include "ephemerides.hpp"
-#include "planetary_lighting.hpp"
+#include "explorer/ephemerides.hpp"
+#include "rendering/planetary_lighting.hpp"
 #include <algorithm>
 #include <chrono>
 #include <filesystem>

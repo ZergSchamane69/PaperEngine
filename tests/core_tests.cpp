@@ -1,5 +1,5 @@
-#include "core.hpp"
-#include "animation.hpp"
+#include "engine/core.hpp"
+#include "engine/animation.hpp"
 #include <array>
 #include <algorithm>
 #include <cmath>

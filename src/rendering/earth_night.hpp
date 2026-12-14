@@ -1,5 +1,5 @@
 #pragma once
-#include "universe.hpp"
+#include "engine/universe.hpp"
 
 namespace paper::earth {
 // Equatorial basis used by the Earth material: +Y north, -Z at RA zero, +X east.

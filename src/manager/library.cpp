@@ -1,6 +1,6 @@
 #include "library.hpp"
-#include "clip.hpp"
-#include "config.hpp"
+#include "engine/clip.hpp"
+#include "runtime/config.hpp"
 #include <shobjidl.h>
 #include <algorithm>
 #include <array>

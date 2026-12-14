@@ -1,6 +1,6 @@
-#include "earth_night.hpp"
-#include "earth_material.hpp"
-#include "solar_system.hpp"
+#include "rendering/earth_night.hpp"
+#include "rendering/earth_material.hpp"
+#include "explorer/solar_system.hpp"
 #include <algorithm>
 #include <array>
 #include <cmath>

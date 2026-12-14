@@ -1,4 +1,4 @@
-#include "solar_explorer.hpp"
+#include "explorer/solar_explorer.hpp"
 #include <algorithm>
 #include <chrono>
 #include <filesystem>

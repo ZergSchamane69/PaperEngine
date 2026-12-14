@@ -1,6 +1,6 @@
 #pragma once
-#include "astronomical_time.hpp"
-#include "local_sky.hpp"
+#include "explorer/astronomical_time.hpp"
+#include "explorer/local_sky.hpp"
 #include <format>
 #include <numbers>
 #include <string>

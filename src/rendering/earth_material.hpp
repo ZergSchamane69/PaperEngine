@@ -1,6 +1,6 @@
 #pragma once
-#include "universe.hpp"
-#include "procedural.hpp"
+#include "engine/universe.hpp"
+#include "engine/procedural.hpp"
 
 namespace paper {
 class SurfaceNoise {
