@@ -1,6 +1,6 @@
 #pragma once
-#include "config.hpp"
-#include "render.hpp"
+#include "runtime/config.hpp"
+#include "rendering/render.hpp"
 
 namespace paper::manager {
 inline constexpr UINT previewVisibility = WM_APP + 1;

@@ -20,7 +20,7 @@ bool recent(const std::filesystem::path& file,std::chrono::minutes interval) {
     return !ec && std::filesystem::file_time_type::clock::now()-stamp<interval;
 }
 std::string download(const sat::Feed& feed) {
-    auto session=handle(WinHttpOpen(L"PaperEngine/0.9 satellite catalog",WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
+    auto session=handle(WinHttpOpen(L"PaperEngine/" PAPER_VERSION_W L" satellite catalog",WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
         WINHTTP_NO_PROXY_NAME,WINHTTP_NO_PROXY_BYPASS,0));
     if(!WinHttpSetTimeouts(session.get(),5000,5000,5000,8000)) throw std::runtime_error("HTTPS timeout setup failed");
     auto host=handle(WinHttpConnect(session.get(),L"celestrak.org",INTERNET_DEFAULT_HTTPS_PORT,0));

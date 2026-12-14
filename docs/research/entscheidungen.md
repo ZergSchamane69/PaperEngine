@@ -1,6 +1,6 @@
 # Quellenprüfung am 22. November 2026
 
-Alle zehn GitHub-Repositories waren erreichbar und laut API unarchiviert. Datum und Link bezeichnen den geprüften Commit des Standardbranches. Ein Commitdatum beschreibt Aktivität, keine Supportzusage. Windows-Angaben stammen hier aus dem jeweiligen Projekt. Lokale Tests von PaperEngine stehen im [Messbericht](../benchmarks/ergebnisse.md).
+Alle zehn GitHub-Repositories waren erreichbar und laut API unarchiviert. Datum und Link bezeichnen den geprüften Commit des Standardbranches. Ein Commitdatum beschreibt Aktivität, keine Supportzusage. Windows-Angaben stammen hier aus dem jeweiligen Projekt. Lokale Tests von PaperEngine stehen im Messbericht (`benchmarks/ergebnisse.md`, local only).
 
 | Projekt und Stand | Lizenzbefund | Eignung, Kosten und Windows-Unterstützung |
 |---|---|---|

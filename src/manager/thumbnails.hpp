@@ -1,5 +1,5 @@
 #pragma once
-#include "platform.hpp"
+#include "runtime/platform.hpp"
 
 namespace paper::manager {
 std::filesystem::path thumbnailFile(std::wstring_view id,std::wstring_view style,UINT dpi);

@@ -87,7 +87,7 @@ try {
     } until ((Test-Path $log) -and (Select-String -Path $log -Pattern 'ready mode='))
     if ($wallpaper -and !(Select-String -Path $log -Pattern 'ready mode=wallpaper')) { throw 'Wallpaper fell back to preview' }
     if ($ShowDesktop) {
-        $helper = Join-Path $PSScriptRoot '..\tests\expose_desktop.py'
+        $helper = Join-Path $PSScriptRoot '..\tests\desktop\expose_desktop.py'
         $exposeApp = Start-Process -WindowStyle Hidden -PassThru (Get-Command python.exe).Source -ArgumentList "-B `"$helper`" $($app.Id) `"$dir`" $($Seconds+$Warmup+65)" -RedirectStandardError (Join-Path $dir 'expose.err')
         $limit = [datetime]::UtcNow.AddSeconds(5)
         while (!(Test-Path "$dir\expose.ready")) {
@@ -99,7 +99,7 @@ try {
     Start-Sleep -Seconds $Warmup
     $coverApp = $null
     if ($Scene -in 'covered','fullscreen') {
-        $helper = Join-Path $PSScriptRoot '..\tests\cover_windows.py'
+        $helper = Join-Path $PSScriptRoot '..\tests\desktop\cover_windows.py'
         $coverApp = Start-Process -WindowStyle Hidden -PassThru (Get-Command python.exe).Source -ArgumentList "-B `"$helper`" $($app.Id) $Scene `"$dir`" $($Seconds+20)" -RedirectStandardError (Join-Path $dir 'cover.err')
         $limit = [datetime]::UtcNow.AddSeconds(5)
         while (!(Test-Path "$dir\cover.ready")) {
@@ -131,7 +131,7 @@ try {
     }
     $null = Sample
     if ($SampleCpu) {
-        $helper = Join-Path $PSScriptRoot '..\tests\cpu_sampling.py'
+        $helper = Join-Path $PSScriptRoot '..\tests\desktop\cpu_sampling.py'
         $cpuSampler = Start-Process -WindowStyle Hidden -PassThru (Get-Command python.exe).Source -ArgumentList "-B `"$helper`" $($app.Id) `"$dir/cpu.csv`" --seconds $($Seconds-1)" -RedirectStandardError "$dir/cpu.err"
     }
     $pm = $null

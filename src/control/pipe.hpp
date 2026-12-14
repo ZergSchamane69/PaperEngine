@@ -1,6 +1,6 @@
 #pragma once
-#include "json_file.hpp"
-#include "platform.hpp"
+#include "runtime/json_file.hpp"
+#include "runtime/platform.hpp"
 #include <array>
 #include <functional>
 #include <memory>

@@ -33,7 +33,7 @@ def query(target, origin, when, contact):
     if not path.exists():
         for attempt in range(4):
             try:
-                req = request.Request(url, headers={"User-Agent": f"PaperEngine/0.8.0 ({contact})"})
+                req = request.Request(url, headers={"User-Agent": f"PaperEngine Horizons data builder ({contact})"})
                 with request.urlopen(req, timeout=150) as response:
                     payload = response.read()
                 result = json.loads(payload)
@@ -94,7 +94,7 @@ def main():
     manifest = dict(firstJdTdb=FIRST, lastJdTdb=LAST, bytes=len(data),
                     sha256=hashlib.sha256(data).hexdigest(), tracks=metadata)
     (ROOT/"data"/"horizons-v1.json").write_text(json.dumps(manifest, indent=2)+"\n")
-    with (ROOT/"tests"/"horizons-vectors.csv").open("w", newline="") as stream:
+    with (ROOT/"tests"/"fixtures"/"horizons-vectors.csv").open("w", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow("target center jdTDB x_km y_km z_km vx_kms vy_kms vz_kms".split())
         writer.writerows(checks)

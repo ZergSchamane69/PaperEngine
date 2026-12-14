@@ -1,6 +1,6 @@
 #pragma once
 #include "pipe.hpp"
-#include "local_sky.hpp"
+#include "explorer/local_sky.hpp"
 
 namespace paper::control {
 struct SavedSelection {
